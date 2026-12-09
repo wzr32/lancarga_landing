@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<h2 id={id} class="font-brand-heading text-[clamp(2rem,6vw,2.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] lg:text-[3.125rem]">
+  <span class="block w-fit max-w-full">
+    {title}
+    <span data-title-rule aria-hidden="true" class="mt-brand-xs block h-[5px] w-full skew-x-[20deg] bg-brand-gold"></span>
+  </span>
+</h2>

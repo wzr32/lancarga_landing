@@ -1,0 +1,63 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  secondaryTitle?: string;
+  copy?: string;
+  imageLabel: string;
+  imageSide?: 'left' | 'right';
+  imageTone?: 'light' | 'dark';
+  hero?: boolean;
+}
+
+const { id, title, secondaryTitle, copy, imageLabel, imageSide = 'right', imageTone = 'light', hero = false } = Astro.props;
+const titleId = id + '-title';
+const secondaryTitleId = id + '-secondary-title';
+---
+
+<section
+  id={id}
+  aria-labelledby={secondaryTitle ? titleId + ' ' + secondaryTitleId : titleId}
+  data-image-side={imageSide}
+  class:list={[
+    'split-section grid scroll-mt-4 lg:grid-cols-2',
+    hero ? 'grow lg:min-h-0' : 'border-t border-brand-gold/60 lg:min-h-svh',
+  ]}
+>
+  <div class:list={[
+    'flex min-w-0 items-center px-brand-md py-brand-xl sm:px-brand-xl lg:row-start-1 lg:px-[clamp(2rem,5vw,6rem)] lg:py-[clamp(3rem,8vw,9rem)]',
+    imageSide === 'left' ? 'lg:col-start-2' : 'lg:col-start-1',
+  ]}>
+    <div class="w-full max-w-[48rem]">
+      {hero
+        ? <h1 id={titleId} class="max-w-[10ch] font-brand-heading text-[clamp(2.75rem,9vw,5rem)] font-semibold leading-[0.96] tracking-[-0.035em] lg:text-[clamp(5rem,7.78vw,7rem)]">{title}</h1>
+        : <SectionHeading id={titleId} title={title} />}
+      {copy && <p class="mt-brand-md max-w-[58ch] text-brand-body leading-relaxed sm:text-lg">{copy}</p>}
+      <slot />
+      {secondaryTitle && (
+        <div class="mt-brand-xl">
+          <SectionHeading id={secondaryTitleId} title={secondaryTitle} />
+          <slot name="secondary" />
+        </div>
+      )}
+    </div>
+  </div>
+  <figure class:list={[
+    'relative grid min-h-64 min-w-0 grid-rows-[1fr_auto] p-brand-md sm:min-h-80 sm:p-brand-lg lg:row-start-1 lg:min-h-0 lg:p-brand-xl',
+    imageSide === 'left' ? 'lg:col-start-1' : 'lg:col-start-2',
+    imageTone === 'dark' ? 'bg-brand-navy text-brand-white' : 'bg-brand-gold/20 text-brand-navy',
+  ]}>
+    <div class="grid min-h-0 place-items-center">
+      <svg aria-hidden="true" viewBox="0 0 160 100" fill="none" class="h-auto w-32 text-brand-gold sm:w-40">
+        <rect x="1" y="1" width="158" height="98" stroke="currentColor" stroke-width="1.5" />
+        <path d="m1 78 37-35 34 34 38-46 49 47" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="123" cy="23" r="7" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </div>
+    <figcaption class="border-t border-brand-gold pt-brand-sm text-brand-label">
+      <span class="font-semibold">Imagen pendiente</span><span> · {imageLabel}</span>
+    </figcaption>
+  </figure>
+</section>

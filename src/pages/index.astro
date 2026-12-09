@@ -1,11 +1,120 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import AboutCopy from '../components/AboutCopy.astro';
+import BrandFonts from '../components/BrandFonts.astro';
+import SplitSection from '../components/SplitSection.astro';
+import '../styles/design-system.css';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const placeholderParagraphs = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+  'Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+];
+
+const sections = [
+  {
+    id: 'servicios',
+    title: 'Nuestros Servicios',
+    imageLabel: 'Servicios de logística aérea',
+    imageSide: 'left',
+    imageTone: 'light',
+  },
+  {
+    id: 'quienes-somos',
+    title: '¿Quiénes somos?',
+    imageLabel: 'LANCARGA',
+    imageSide: 'right',
+    imageTone: 'dark',
+  },
+  {
+    id: 'mision-vision',
+    title: 'Misión',
+    secondaryTitle: 'Visión',
+    imageLabel: 'Misión y visión',
+    imageSide: 'left',
+    imageTone: 'light',
+  },
+  {
+    id: 'valores',
+    title: 'Valores',
+    imageLabel: 'Valores',
+    imageSide: 'right',
+    imageTone: 'dark',
+  },
+  {
+    id: 'trayectoria',
+    title: 'Nuestra Trayectoria',
+    imageLabel: 'Trayectoria',
+    imageSide: 'left',
+    imageTone: 'light',
+  },
+  {
+    id: 'contacto',
+    title: 'Contacto',
+    imageLabel: 'Contacto',
+    imageSide: 'right',
+    imageTone: 'dark',
+  },
+] as const;
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="LANCARGA · Logística aérea." />
+    <title>LANCARGA · Logística aérea</title>
+    <BrandFonts />
+  </head>
+  <body class="bg-brand-white font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-brand-white focus:px-brand-sm focus:py-brand-xs focus:outline-2">Ir al contenido</a>
+    <header class="border-b border-brand-gold/60">
+      <div class="flex flex-wrap items-center justify-between gap-x-brand-md px-brand-md py-brand-xs sm:px-brand-xl lg:px-[clamp(2rem,5vw,6rem)]">
+        <a href="/" aria-label="LANCARGA, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">LANCARGA</a>
+        <nav aria-label="Secciones de la página">
+          <ul class="flex flex-wrap items-center gap-x-brand-md">
+            {sections.map(({ id, title }) => (
+              <li>
+                <a href={'#' + id} class="inline-flex min-h-11 items-center text-brand-label font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">{id === 'mision-vision' ? 'Misión / Visión' : title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <div class="lg:flex lg:min-h-[calc(100svh-3.75rem)] lg:flex-col">
+        <SplitSection id="portada" title="Logística aérea" imageLabel="Portada" imageTone="dark" hero />
+      </div>
+      {sections.map((section) => (
+        <SplitSection {...section}>
+          {section.id === 'quienes-somos' && <AboutCopy part="intro" />}
+          {section.id === 'mision-vision' && <AboutCopy part="mission" />}
+          <Fragment slot="secondary">
+            {section.id === 'mision-vision' && <AboutCopy part="vision" />}
+          </Fragment>
+          {section.id === 'valores' && <AboutCopy part="values" />}
+          {(section.id === 'servicios' || section.id === 'trayectoria') && (
+            <div class="mt-brand-md max-w-[58ch] space-y-brand-sm leading-relaxed">
+              <div class="text-brand-label font-semibold">Texto provisional</div>
+              {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
+            </div>
+          )}
+          {section.id === 'contacto' && (
+            <div class="mt-brand-md max-w-[58ch] space-y-brand-sm leading-relaxed">
+              <p class="text-brand-label font-semibold">Datos de contacto no confirmados</p>
+              <dl class="space-y-brand-xs [overflow-wrap:anywhere]">
+                <div><dt class="font-semibold">Teléfono</dt><dd>+123-456-7890</dd></div>
+                <div><dt class="font-semibold">Sitio web</dt><dd>www.lancarga.com.ve</dd></div>
+                <div><dt class="font-semibold">Operaciones</dt><dd>operaciones@lancarga.com.ve</dd></div>
+                <div><dt class="font-semibold">Comercial</dt><dd>comercial@lancarga.com.ve</dd></div>
+              </dl>
+            </div>
+          )}
+        </SplitSection>
+      ))}
+    </main>
+    <footer class="border-t border-brand-gold/60 px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl lg:px-[clamp(2rem,5vw,6rem)]">LANCARGA</footer>
+  </body>
+</html>

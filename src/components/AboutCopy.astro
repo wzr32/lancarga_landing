@@ -1,0 +1,31 @@
+---
+interface Props {
+  part: 'intro' | 'mission' | 'vision' | 'values';
+}
+
+const { part } = Astro.props;
+---
+
+<div data-brochure-copy={part} class="mt-brand-lg max-w-[58ch] space-y-brand-sm leading-relaxed">
+  {part === 'intro' && <>
+    <p>En Lancarga, nos especializamos exclusivamente en transporte aéreo de mercancías. Nacemos en un momento clave de oportunidad para transformar los retos logísticos de Venezuela en soluciones eficientes y competitivas.</p>
+    <p>A diferencia de las aerolíneas tradicionales, concentramos toda nuestra capacidad operativa en la carga nacional e internacional, ofreciendo tarifas justas, rutas estratégicas y la mayor confiabilidad para impulsar los negocios de nuestros clientes.</p>
+    <p>Lancarga: Conectando a Venezuela con el mundo.</p>
+  </>}
+  {part === 'mission' && <>
+    <p>Evolucionar junto a Venezuela, transformando los desafíos actuales en oportunidades logísticas para ofrecer servicios de carga aérea nacional e internacional eficientes, seguros y accesibles.</p>
+    <p>Conectamos la producción, el comercio y los negocios con el mundo mediante una flota dedicada, rutas de carga estratégicas, tarifas altamente competitivas y un compromiso inquebrantable con el desarrollo del país.</p>
+  </>}
+  {part === 'vision' && <>
+    <p>Ser la compañía de carga aérea líder, más reconocida y de mayor confianza en Venezuela, destacándonos como el puente logístico por excelencia para el comercio nacional e internacional.</p>
+    <p>Aspiramos a redefinir el mercado con la red de rutas cargueras más rentable, una capacidad operativa impecable y la mejor relación costo-eficiencia de la industria.</p>
+  </>}
+  {part === 'values' && (
+    <ul class="space-y-brand-sm">
+      <li><strong>Resiliencia y Oportunidad:</strong> Ver en cada reto del entorno venezolano una oportunidad para innovar, adaptarnos con agilidad y fortalecer nuestra infraestructura y capacidad de transporte de mercancías.</li>
+      <li><strong>Competitividad Logística:</strong> Ofrecer tarifas justas, optimizadas y estratégicas que maximicen la rentabilidad y el rendimiento de nuestros clientes en el mercado de carga nacional e internacional.</li>
+      <li><strong>Seguridad Patrimonial y Operativa:</strong> Garantizar la integridad absoluta de cada envío y carga paletizada bajo los más estrictos estándares aeronáuticos y de custodia.</li>
+      <li><strong>Compromiso con el País:</strong> Apostar firmemente por el crecimiento económico de Venezuela, sirviendo como la arteria principal de transporte para el comercio, la industria y la exportación hacia el mundo.</li>
+    </ul>
+  )}
+</div>

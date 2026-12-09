@@ -1,0 +1,10 @@
+# LANCARGA · Variante clásica split screen
+
+Esta variante parte de la [guía del sistema visual](design-system.md), pero su composición no forma parte del sistema base.
+
+- [La portada](../src/pages/index.astro) reutiliza [`SplitSection`](../src/components/SplitSection.astro) para alternar texto e imagen en escritorio. En pantallas angostas se apilan, con texto primero.
+- En escritorio, el título de portada llega a 112 px y los de sección usan 50 px. Los tamaños de tablet y móvil son provisionales.
+- Los títulos de sección, salvo el de portada, llevan una base del ancho del texto en dorado apagado: separación de 8 px, altura de 5 px e inclinación horizontal de 20°.
+- Los paneles son marcadores de imagen. **¿Quiénes somos?**, **Misión / Visión** y **Valores** ocupan tres bloques split independientes. Misión y Visión comparten el segundo bloque, con títulos del mismo tamaño que los de sección (50 px en escritorio), sin definir una escala de subtítulos. El contenido reproduce las páginas 2–5 de `Brochure Lancarga .pdf` en [`AboutCopy`](../src/components/AboutCopy.astro).
+- **Nuestros Servicios** y **Nuestra Trayectoria** muestran dos párrafos cortos de Lorem ipsum por sección, marcados como texto provisional. Reemplazarlos con el contenido aprobado antes de publicar. El CTA sigue pendiente.
+- **Contacto** reproduce los datos de muestra de la página 8 del brochure como texto sin enlaces y con el aviso «Datos de contacto no confirmados». Verificarlos y reemplazar el teléfono de muestra antes de publicar.
