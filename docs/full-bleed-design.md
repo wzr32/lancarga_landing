@@ -1,0 +1,14 @@
+# LANCARGA · Variante full bleed
+
+La [guía del sistema visual](design-system.md) sigue siendo la base compartida. Esta variante cambia la composición, no la paleta, las tipografías ni el contenido aprobado.
+
+- El [hero](../src/components/FullBleedHero.astro) se extiende de borde a borde y ocupa la altura disponible: `100dvh` menos la altura real de la barra de navegación, incluso si el menú se reparte en varias líneas. «Logística aérea» va sobre el fondo; la ilustración provisional no representa rutas reales. Reemplazarla cuando haya una imagen aprobada.
+- Debajo, [las secciones](../src/pages/index.astro) comparten los márgenes del contenido del hero. Los bloques conservan un ancho de lectura acotado sobre fondo blanco: ¿Quiénes somos?, Servicios, Misión, Visión, Valores, Trayectoria y Contacto. Misión y Visión tienen su propio bloque y enlace de navegación.
+- Visión se alinea a la derecha y Trayectoria se centra. Servicios centra el título y el texto introductorio. Valores usa una grilla de dos columnas y dos filas, y Contacto deja el título a la izquierda y los datos a la derecha. Las grillas se apilan en pantallas angostas.
+- Los marcadores de imagen son específicos de cada bloque: uno a la derecha en ¿Quiénes somos?, un bento de tres en Servicios, uno a la derecha del texto de Misión, otro a la izquierda del texto de Visión, y un fondo desenfocado de borde a borde en Trayectoria. Solo el texto de Trayectoria respeta los márgenes de lectura. No representan servicios ni rutas reales.
+- Los divisores dorados de las secciones pasan de 1 a 3 px. Debajo de los títulos de sección hay un línea dorada de 2 px, con 4 px de separación del texto. El título del hero conserva su tratamiento.
+- Se conservan los textos del brochure y los marcadores de la variante clásica. Los datos de contacto no confirmados se muestran sin enlaces. El CTA sigue sin definir.
+
+**Criterio para móvil (incluidas las próximas variantes):** retirar las opciones visibles de la barra superior para que no crezca en varias filas. En esta variante, un ícono abre un menú a pantalla completa con fondo dorado, enlaces blancos centrados y divisores blancos, sin aumentar la altura de la barra. Queda pendiente aplicar el mismo criterio a la variante clásica en `split-screen-design`.
+
+Para previsualizar, ejecutá `pnpm dev` y abrí `/`. Esta variante no reemplaza la rama `split-screen-design`.

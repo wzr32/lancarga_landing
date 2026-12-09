@@ -1,11 +1,192 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import AboutCopy from '../components/AboutCopy.astro';
+import BrandFonts from '../components/BrandFonts.astro';
+import FullBleedHero from '../components/FullBleedHero.astro';
+import FullBleedSectionTitle from '../components/FullBleedSectionTitle.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import '../styles/design-system.css';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const sections = [
+  { id: 'quienes-somos', title: '¿Quiénes somos?' },
+  { id: 'servicios', title: 'Nuestros Servicios' },
+  { id: 'mision', title: 'Misión' },
+  { id: 'vision', title: 'Visión' },
+  { id: 'valores', title: 'Valores' },
+  { id: 'trayectoria', title: 'Nuestra Trayectoria' },
+  { id: 'contacto', title: 'Contacto' },
+];
+
+const placeholderParagraphs = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+  'Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+];
+
+const readingFrame = 'mx-auto w-full max-w-7xl px-brand-md sm:px-brand-xl';
+const sectionSpace = 'scroll-mt-brand-md py-brand-xl lg:py-[clamp(3rem,7vw,7rem)]';
+const divider = 'border-b-[3px] border-brand-gold';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="LANCARGA · Logística aérea." />
+    <title>LANCARGA · Logística aérea</title>
+    <BrandFonts />
+  </head>
+  <body class="bg-brand-white font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white has-[#mobile-navigation[open]]:overflow-hidden">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-brand-white focus:px-brand-sm focus:py-brand-xs focus:outline-2">Ir al contenido</a>
+    <header data-landing-navbar class="relative z-10 border-b border-brand-gold/50 bg-brand-navy text-brand-white">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-x-brand-sm px-brand-md py-brand-xs sm:px-brand-xl lg:gap-x-brand-lg">
+        <a href="/" aria-label="LANCARGA, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">LANCARGA</a>
+        <nav aria-label="Secciones de la página" class="hidden lg:block">
+          <ul class="flex flex-wrap gap-x-brand-md">
+            {sections.map(({ id, title }) => (
+              <li><a href={'#' + id} class="inline-flex min-h-11 items-center text-brand-label font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">{title}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <button data-mobile-menu-open type="button" aria-label="Abrir navegación" aria-haspopup="dialog" aria-controls="mobile-navigation" class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 lg:hidden">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-5">
+            <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <dialog id="mobile-navigation" aria-label="Navegación móvil" class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-brand-gold p-0 text-brand-white">
+      <form method="dialog">
+        <button type="submit" aria-label="Cerrar navegación" autofocus class="absolute end-brand-md top-brand-md inline-flex size-11 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-5">
+            <path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </form>
+      <nav aria-label="Secciones de la página" class="grid min-h-full place-items-center px-brand-md py-20">
+        <ul class="w-full max-w-sm divide-y-2 divide-brand-white text-center">
+          {sections.map(({ id, title }) => (
+            <li>
+              <a href={'#' + id} class="flex min-h-11 items-center justify-center px-brand-xs py-brand-xs font-brand-heading text-[max(24px,1.5rem)] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-navy">{title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </dialog>
+    <main id="contenido">
+      <FullBleedHero />
+
+      <div data-reading-sections>
+        {sections.map(({ id, title }) => (
+          <div class={id === 'trayectoria' ? undefined : readingFrame}>
+            <section
+              id={id}
+              aria-labelledby={id + '-title'}
+              tabindex="-1"
+              class:list={[
+                sectionSpace,
+                id !== 'contacto' && divider,
+                id === 'servicios' && 'flex flex-col items-center text-center',
+                id === 'contacto' && 'grid items-start gap-brand-md md:grid-cols-2 md:gap-brand-xl',
+                id === 'trayectoria' && 'relative isolate grid min-h-96 w-full place-items-center overflow-hidden bg-brand-navy text-center text-brand-white',
+              ]}
+            >
+              {id === 'quienes-somos' || id === 'mision' || id === 'vision' ? (
+                <div class="grid items-center gap-brand-lg lg:grid-cols-2 lg:gap-brand-xl">
+                  <div class:list={['min-w-0', id === 'vision' && 'flex flex-col items-end text-right lg:col-start-2 lg:row-start-1']}>
+                    <FullBleedSectionTitle id={id + '-title'} title={title} />
+                    <AboutCopy part={id === 'quienes-somos' ? 'intro' : id === 'mision' ? 'mission' : 'vision'} />
+                  </div>
+                  <div
+                    data-about-image={id === 'quienes-somos' ? '' : undefined}
+                    data-mission-image={id === 'mision' ? '' : undefined}
+                    data-vision-image={id === 'vision' ? '' : undefined}
+                    class:list={['min-w-0 self-stretch', id === 'vision' && 'lg:col-start-1 lg:row-start-1']}
+                  >
+                    <ImagePlaceholder label={'Imagen pendiente · ' + title} class="h-full min-h-64" />
+                  </div>
+                </div>
+              ) : id === 'trayectoria' ? (
+                <>
+                  <div data-trajectory-background aria-hidden="true" class="pointer-events-none absolute inset-0 -z-20 scale-105 blur-md">
+                    <ImagePlaceholder class="h-full" />
+                  </div>
+                  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-brand-navy/80"></div>
+                  <div class={readingFrame}>
+                    <FullBleedSectionTitle id={id + '-title'} title={title} />
+                    <div class="mx-auto mt-brand-md max-w-[68ch] space-y-brand-sm leading-relaxed">
+                      <div class="text-brand-label font-semibold">Texto provisional</div>
+                      {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <FullBleedSectionTitle id={id + '-title'} title={title} />
+                  {id === 'valores' && <AboutCopy part="values" />}
+                  {id === 'servicios' && (
+                    <>
+                      <div class="mt-brand-md max-w-[68ch] space-y-brand-sm leading-relaxed">
+                        <div class="text-brand-label font-semibold">Texto provisional</div>
+                        {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
+                      </div>
+                      <div data-service-bento class="mt-brand-lg grid w-full gap-brand-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:grid-rows-2">
+                        <ImagePlaceholder label="Imagen pendiente · Servicio 1" class="sm:row-span-2" />
+                        <ImagePlaceholder label="Imagen pendiente · Servicio 2" />
+                        <ImagePlaceholder label="Imagen pendiente · Servicio 3" />
+                      </div>
+                    </>
+                  )}
+                  {id === 'contacto' && (
+                    <div class="max-w-[68ch] space-y-brand-sm leading-relaxed">
+                      <p class="text-brand-label font-semibold">Datos de contacto no confirmados</p>
+                      <dl class="space-y-brand-xs [overflow-wrap:anywhere]">
+                        <div><dt class="font-semibold">Teléfono</dt><dd>+123-456-7890</dd></div>
+                        <div><dt class="font-semibold">Sitio web</dt><dd>www.lancarga.com.ve</dd></div>
+                        <div><dt class="font-semibold">Operaciones</dt><dd>operaciones@lancarga.com.ve</dd></div>
+                        <div><dt class="font-semibold">Comercial</dt><dd>comercial@lancarga.com.ve</dd></div>
+                      </dl>
+                    </div>
+                  )}
+                </>
+              )}
+            </section>
+          </div>
+        ))}
+      </div>
+    </main>
+    <footer class="bg-brand-navy text-brand-white">
+      <div class="mx-auto max-w-7xl px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl">LANCARGA</div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const navbar = document.querySelector<HTMLElement>('[data-landing-navbar]');
+  const hero = document.querySelector<HTMLElement>('[data-full-bleed-hero]');
+
+  if (navbar && hero) {
+    const updateHeroHeight = () => {
+      hero.style.setProperty('--landing-navbar-height', `${navbar.getBoundingClientRect().height}px`);
+    };
+
+    updateHeroHeight();
+    new ResizeObserver(updateHeroHeight).observe(navbar, { box: 'border-box' });
+  }
+
+  const mobileMenu = document.querySelector<HTMLDialogElement>('#mobile-navigation');
+  const openMobileMenu = document.querySelector<HTMLButtonElement>('[data-mobile-menu-open]');
+
+  openMobileMenu?.addEventListener('click', () => mobileMenu?.showModal());
+
+  mobileMenu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+      mobileMenu.close();
+    }
+  });
+
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
+    if (event.matches && mobileMenu?.open) mobileMenu.close();
+  });
+</script>
