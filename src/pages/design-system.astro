@@ -1,0 +1,98 @@
+---
+import BrandFonts from '../components/BrandFonts.astro';
+import '../styles/design-system.css';
+
+const colors = [
+  { name: 'Azul marino', hex: '#061C4C', fill: 'bg-brand-navy', use: 'Titulares, texto y fondos oscuros.' },
+  { name: 'Dorado apagado', hex: '#A4916F', fill: 'bg-brand-gold', use: 'Líneas y detalles decorativos.' },
+  { name: 'Blanco', hex: '#FFFFFF', fill: 'bg-brand-white', use: 'Fondos de lectura y texto sobre marino.' },
+];
+
+const spaces = [
+  { size: 8, width: 'w-brand-xs' },
+  { size: 16, width: 'w-brand-sm' },
+  { size: 24, width: 'w-brand-md' },
+  { size: 32, width: 'w-brand-lg' },
+  { size: 48, width: 'w-brand-xl' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Sistema visual · LANCARGA</title>
+    <BrandFonts />
+  </head>
+  <body class="bg-brand-white font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white">
+    <header class="bg-brand-navy text-brand-white selection:bg-brand-white selection:text-brand-navy">
+      <div class="mx-auto max-w-6xl px-brand-md py-brand-xl sm:px-brand-xl">
+        <h1 class="text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em]">Sistema visual de LANCARGA</h1>
+        <p class="mt-brand-sm max-w-[68ch]">Paleta del brochure, proporciones y controles de referencia. Esta muestra no define la portada ni su acción principal.</p>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl space-y-brand-xl px-brand-md py-brand-xl sm:px-brand-xl">
+      <section aria-labelledby="palette">
+        <h2 id="palette" class="mb-brand-sm font-brand-heading text-brand-section font-semibold">Paleta base</h2>
+        <dl class="grid gap-brand-md sm:grid-cols-3">
+          {colors.map(({ name, hex, fill, use }) => (
+            <div>
+              <div class:list={['h-16 border border-brand-gold', fill]} aria-hidden="true"></div>
+              <dt class="mt-brand-xs font-semibold">{name}</dt>
+              <dd class="text-brand-label"><code>{hex}</code><p>{use}</p></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div class="grid gap-brand-lg border-t border-brand-gold pt-brand-lg md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <section aria-labelledby="type">
+          <h2 id="type" class="mb-brand-sm font-brand-heading text-brand-section font-semibold">Tipografía</h2>
+          <p class="mb-brand-sm text-brand-label">Raleway para títulos · Open Sans para el cuerpo</p>
+          <p class="text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em]">Logística aérea</p>
+          <p class="mt-brand-sm font-brand-heading text-brand-section font-semibold">Título de sección</p>
+          <p>Cuerpo de lectura · 16 px</p>
+          <p class="text-brand-label">Etiqueta · 14 px</p>
+        </section>
+        <section aria-labelledby="spacing">
+          <h2 id="spacing" class="mb-brand-sm font-brand-heading text-brand-section font-semibold">Espaciado</h2>
+          <ul class="space-y-brand-xs text-brand-label tabular-nums">
+            {spaces.map(({ size, width }) => (
+              <li class="grid grid-cols-[3rem_1fr] items-center gap-brand-sm">
+                <span>{size} px</span><span class:list={['h-2 bg-brand-gold', width]} aria-hidden="true"></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section aria-labelledby="controls" class="border-t border-brand-gold pt-brand-lg">
+        <h2 id="controls" class="mb-brand-xs font-brand-heading text-brand-section font-semibold">Controles de muestra</h2>
+        <p class="mb-brand-sm max-w-[68ch]">Pasá el cursor o usá Tab para ver los estados. El botón de ejemplo no envía datos.</p>
+        <div class="bg-brand-navy p-brand-md text-brand-white">
+          <div class="flex flex-wrap items-center gap-brand-sm">
+            <button id="demo-button" type="button" class="min-h-11 cursor-pointer rounded-sm bg-brand-white px-brand-sm py-brand-xs font-semibold text-brand-navy underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-white">
+              Probar botón
+            </button>
+            <a href="#palette" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-white">
+              Ir a la paleta
+            </a>
+            <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-sm border border-brand-gold px-brand-sm py-brand-xs text-brand-white">Botón deshabilitado</button>
+          </div>
+          <p id="demo-feedback" role="status" class="mt-brand-xs min-h-6 text-brand-label"></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#demo-button');
+  const feedback = document.querySelector<HTMLParagraphElement>('#demo-feedback');
+  button?.addEventListener('click', () => {
+    if (feedback) feedback.textContent = 'El botón funciona. No se enviaron datos.';
+  });
+</script>
