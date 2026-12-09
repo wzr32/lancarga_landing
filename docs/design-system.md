@@ -1,6 +1,6 @@
 # LANCARGA · Guía visual de partida
 
-**Usar la paleta del brochure, sin ámbar.** Esta guía documenta decisiones para futuros bocetos; no implementa estilos ni define la composición final de la landing. Para el contenido y los datos pendientes, consultá las [notas de arranque](../NOTAS.md).
+**Usar la paleta del brochure, sin ámbar.** Los tokens están en [el tema de Tailwind](../src/styles/design-system.css). La muestra `/design-system/` se puede abrir al ejecutar `pnpm dev`. Para el contenido y los datos pendientes, consultá las [notas de arranque](../NOTAS.md).
 
 ## Paleta base
 
@@ -12,8 +12,9 @@
 
 ## Punto de partida para los bocetos
 
-- **Tipografía provisoria:** sans del sistema. Titular fluido de 40–80 px, encabezado de sección de 24 px, cuerpo de 16 px y etiquetas de 14 px. La tipografía de marca queda por confirmar.
-- **Espaciado y forma:** escala de 8, 16, 24, 32 y 48 px. Como referencia, la muestra usa un radio de 4 px en el botón y no usa sombras.
+- **Tipografía:** Raleway para títulos (`font-brand-heading`) y Open Sans para el cuerpo (`font-brand-body`). La muestra usa titulares de 40–80 px, encabezados de sección de 24 px, cuerpo de 16 px y etiquetas de 14 px. Carga ambas familias desde Google Fonts y usa la sans del sistema si no están disponibles.
+- **Espaciado:** escala de 8, 16, 24, 32 y 48 px.
+- **Radios:** usar la escala nativa de Tailwind, sin crear un token de marca. La muestra usa `rounded-sm` en los botones.
 - **Acciones:** usar un botón relleno solo cuando haya una acción principal definida y enlaces subrayados para la navegación secundaria. Sobre marino, un botón blanco con texto marino es una opción de la paleta base si el diseño lo necesita; no es un CTA aprobado.
 
 ## Antes de definir un CTA

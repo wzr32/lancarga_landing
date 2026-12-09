@@ -21,7 +21,7 @@ La [guía visual](docs/design-system.md) documenta el sistema base sin ámbar y 
 
 ## Por confirmar
 
-- Textos de servicios y material de marca que se utilizará en la web: imágenes, logotipo y tipografías.
+- Textos de servicios y material de marca que se utilizará en la web: imágenes y logotipo. Las tipografías elegidas figuran en la guía visual.
 - Teléfono, correos oficiales y canal principal de contacto.
 - Dominio que se usará, plataforma de despliegue y accesos necesarios.
 - Tablero de seguimiento: se arma más adelante. Esta nota reúne por ahora las decisiones y los pendientes.

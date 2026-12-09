@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #061c4c;
+  --color-brand-gold: #a4916f;
+  --color-brand-white: #fff;
+
+  --font-brand-heading: "Raleway", system-ui, sans-serif;
+  --font-brand-body: "Open Sans", system-ui, sans-serif;
+  --text-brand-label: 0.875rem;
+  --text-brand-body: 1rem;
+  --text-brand-section: 1.5rem;
+  --text-brand-display: clamp(2.5rem, 5.5vw, 5rem);
+
+  --spacing-brand-xs: 0.5rem;
+  --spacing-brand-sm: 1rem;
+  --spacing-brand-md: 1.5rem;
+  --spacing-brand-lg: 2rem;
+  --spacing-brand-xl: 3rem;
+}
