@@ -1,6 +1,7 @@
 ---
 import AboutCopy from '../components/AboutCopy.astro';
 import BrandFonts from '../components/BrandFonts.astro';
+import LandingBrand from '../components/LandingBrand.astro';
 import SplitSection from '../components/SplitSection.astro';
 import '../styles/design-system.css';
 
@@ -63,15 +64,17 @@ const sections = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="description" content="LANCARGA · Logística aérea." />
-    <title>LANCARGA · Logística aérea</title>
+    <meta name="description" content="Lancarga · Logística aérea." />
+    <title>Lancarga · Logística aérea</title>
     <BrandFonts />
   </head>
   <body class="bg-brand-white font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-brand-white focus:px-brand-sm focus:py-brand-xs focus:outline-2">Ir al contenido</a>
     <header data-split-header class="border-b border-brand-gold/60">
       <div class="flex flex-wrap items-center justify-between gap-x-brand-md px-brand-md py-brand-xs sm:px-brand-xl lg:px-[clamp(2rem,5vw,6rem)]">
-        <a href="/" aria-label="LANCARGA, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">LANCARGA</a>
+        <a href="/" aria-label="Lancarga, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">
+          <LandingBrand loading="eager" />
+        </a>
         <nav class="hidden lg:block" aria-label="Secciones de la página">
           <ul class="flex flex-wrap items-center gap-x-brand-md">
             {sections.map(({ id, title }) => (
@@ -115,7 +118,9 @@ const sections = [
         </SplitSection>
       ))}
     </main>
-    <footer class="border-t border-brand-gold/60 px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl lg:px-[clamp(2rem,5vw,6rem)]">LANCARGA</footer>
+    <footer class="border-t border-brand-gold/60 px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl lg:px-[clamp(2rem,5vw,6rem)]">
+      <LandingBrand />
+    </footer>
     <script>
       const header = document.querySelector('[data-split-header]');
       const hero = document.querySelector<HTMLElement>('[data-split-hero]');

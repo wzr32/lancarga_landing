@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import brandMark from '../assets/lancarga_logo_iso.webp';
+
+interface Props {
+  loading?: 'eager' | 'lazy';
+}
+
+const { loading = 'lazy' } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2">
+  <Image src={brandMark} width={72} format="webp" alt="" loading={loading} class="h-9 w-auto shrink-0 rounded-sm" />
+  <span>Lancarga</span>
+</span>
