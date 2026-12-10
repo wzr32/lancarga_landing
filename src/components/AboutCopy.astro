@@ -1,0 +1,64 @@
+---
+interface Props {
+  part: 'intro' | 'mission' | 'vision' | 'values';
+}
+
+const { part } = Astro.props;
+const values = [
+  {
+    title: 'Resiliencia y Oportunidad:',
+    copy: 'Ver en cada reto del entorno venezolano una oportunidad para innovar, adaptarnos con agilidad y fortalecer nuestra infraestructura y capacidad de transporte de mercancías.',
+    path: 'M8 48 23 30l11 10 19-24M43 16h10v10M8 56h48',
+  },
+  {
+    title: 'Competitividad Logística:',
+    copy: 'Ofrecer tarifas justas, optimizadas y estratégicas que maximicen la rentabilidad y el rendimiento de nuestros clientes en el mercado de carga nacional e internacional.',
+    path: 'M10 22 32 10l22 12v24L32 58 10 46zM10 22l22 12 22-12M32 34v24M21 16l22 12v9',
+  },
+  {
+    title: 'Seguridad Patrimonial y Operativa:',
+    copy: 'Garantizar la integridad absoluta de cada envío y carga paletizada bajo los más estrictos estándares aeronáuticos y de custodia.',
+    path: 'M32 8c7 6 14 8 19 9v14c0 12-6 20-19 26-13-6-19-14-19-26V17c5-1 12-3 19-9zM24 32l6 6 11-13',
+  },
+  {
+    title: 'Compromiso con el País:',
+    copy: 'Apostar firmemente por el crecimiento económico de Venezuela, sirviendo como la arteria principal de transporte para el comercio, la industria y la exportación hacia el mundo.',
+    path: 'M32 56s-19-16-19-30a19 19 0 1 1 38 0c0 14-19 30-19 30zM39 25a7 7 0 1 1-14 0 7 7 0 0 1 14 0z',
+  },
+];
+---
+
+<div data-brochure-copy={part} class:list={[
+  'min-w-0 leading-relaxed',
+  part === 'intro' && 'space-y-brand-sm text-left',
+  (part === 'mission' || part === 'vision') && 'mt-brand-md max-w-[58ch] divide-y divide-brand-gold/45 border-y border-brand-gold/45 *:py-brand-md lg:col-start-1 lg:row-start-1 lg:mt-0',
+  part === 'values' && 'mt-brand-md lg:mt-0',
+]}>
+  {part === 'intro' && <>
+    <p>En Lancarga, nos especializamos exclusivamente en transporte aéreo de mercancías. Nacemos en un momento clave de oportunidad para transformar los retos logísticos de Venezuela en soluciones eficientes y competitivas.</p>
+    <p>A diferencia de las aerolíneas tradicionales, concentramos toda nuestra capacidad operativa en la carga nacional e internacional, ofreciendo tarifas justas, rutas estratégicas y la mayor confiabilidad para impulsar los negocios de nuestros clientes.</p>
+    <p>Lancarga: Conectando a Venezuela con el mundo.</p>
+  </>}
+  {part === 'mission' && <>
+    <p>Evolucionar junto a Venezuela, transformando los desafíos actuales en oportunidades logísticas para ofrecer servicios de carga aérea nacional e internacional eficientes, seguros y accesibles.</p>
+    <p>Conectamos la producción, el comercio y los negocios con el mundo mediante una flota dedicada, rutas de carga estratégicas, tarifas altamente competitivas y un compromiso inquebrantable con el desarrollo del país.</p>
+  </>}
+  {part === 'vision' && <>
+    <p>Ser la compañía de carga aérea líder, más reconocida y de mayor confianza en Venezuela, destacándonos como el puente logístico por excelencia para el comercio nacional e internacional.</p>
+    <p>Aspiramos a redefinir el mercado con la red de rutas cargueras más rentable, una capacidad operativa impecable y la mejor relación costo-eficiencia de la industria.</p>
+  </>}
+  {part === 'values' && (
+    <ul class="divide-y divide-brand-gold/45 border-y border-brand-gold/45">
+      {values.map(({ title, copy, path }) => (
+        <li class="py-brand-md">
+          <div data-value-image aria-hidden="true" class="mb-brand-sm text-brand-gold">
+            <svg viewBox="0 0 64 64" fill="none" class="size-14">
+              <path d={path} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="max-w-[58ch]"><strong>{title}</strong>{' '}{copy}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

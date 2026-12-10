@@ -1,0 +1,24 @@
+---
+interface Props {
+  kind?: 'content' | 'media';
+  tone?: 'light' | 'navy';
+  class?: string;
+}
+
+const { kind = 'content', tone = 'light', class: classes } = Astro.props;
+const Element = kind === 'media' ? 'figure' : 'article';
+---
+
+<Element
+  data-centered-card={kind}
+  class:list={[
+    'min-w-0 overflow-hidden',
+    kind === 'media'
+      ? 'rounded-3xl sm:rounded-4xl lg:rounded-[3rem]'
+      : 'rounded-2xl p-brand-md sm:rounded-3xl sm:p-brand-lg',
+    kind === 'media' || tone === 'navy' ? 'bg-brand-navy text-brand-white' : 'bg-brand-white text-brand-navy',
+    classes,
+  ]}
+>
+  <slot />
+</Element>

@@ -1,11 +1,144 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import AboutCopy from '../components/AboutCopy.astro';
+import BrandFonts from '../components/BrandFonts.astro';
+import CenteredCard from '../components/CenteredCard.astro';
+import CenteredHeroArtwork from '../components/CenteredHeroArtwork.astro';
+import '../styles/design-system.css';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const sections = [
+  { part: 'intro', title: '¿Quiénes somos?' },
+  { part: 'services', title: 'Nuestros Servicios' },
+  { part: 'mission', title: 'Misión' },
+  { part: 'vision', title: 'Visión' },
+  { part: 'values', title: 'Valores' },
+  { part: 'history', title: 'Nuestra Trayectoria' },
+  { part: 'contact', title: 'Contacto' },
+] as const;
+
+const sectionIcons = {
+  intro: 'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Zm6.5-2.5a2.5 2.5 0 1 1 4 2l-.7.5a2 2 0 0 0-.8 1.6v.4m0 3h.01',
+  services: 'M3 17h3l3-2h4a1.5 1.5 0 0 1 0 3h-2m3.5-.6 4.8-2.2a1.4 1.4 0 0 1 1.4 2.4l-5.2 3.2a3 3 0 0 1-1.6.5H9L6 20H3m0-4v5M14.8 2.5h2.4l.4 1.5 1.2.7 1.5-.4 1.2 2.1-1.1 1.1v1.4l1.1 1.1-1.2 2.1-1.5-.4-1.2.7-.4 1.5h-2.4l-.4-1.5-1.2-.7-1.5.4-1.2-2.1 1.1-1.1V7.5l-1.1-1.1 1.2-2.1 1.5.4 1.2-.7.4-1.5ZM14.5 8.2a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0Z',
+  mission: 'M20.6 10a9 9 0 1 1-6.6-6.6M16.9 11a5 5 0 1 1-3.9-3.9M12 12l9-9m-5 0h5v5',
+  vision: 'M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Zm7 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z',
+  values: 'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Zm6 3 1.5-4.5L15 9l-1.5 4.5L9 15Z',
+  history: 'M2 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm16-12a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h3m-9 6 3-3 3 3',
+  contact: 'M7 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-2l-5-2-1.5 2a12 12 0 0 1-7.5-7.5L9 8 7 3Z',
+} as const;
+
+const placeholderParagraphs = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+  'Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="LANCARGA · Logística aérea." />
+    <title>LANCARGA · Logística aérea</title>
+    <BrandFonts />
+  </head>
+  <body class="bg-[#F5F1E8] font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white">
+    <div
+      data-centered-shell
+      class="mx-auto my-[var(--landing-top-gap)] w-[calc(100%-2rem)] max-w-7xl [--landing-header-height:4rem] [--landing-top-gap:var(--spacing-brand-sm)] sm:px-brand-xl sm:[--landing-top-gap:var(--spacing-brand-md)] lg:w-[calc(100%-5rem)]"
+    >
+      <header class="flex min-h-[var(--landing-header-height)] items-center">
+        <a href="/" aria-label="LANCARGA, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">LANCARGA</a>
+      </header>
+      <main class="pb-brand-xl">
+        <section aria-labelledby="portada-title" class="flex mb-brand-md min-h-[calc(100dvh-var(--landing-header-height)-var(--landing-top-gap))] flex-col gap-brand-lg pb-[30px] pt-brand-md sm:gap-brand-xl sm:pt-brand-xl lg:mb-brand-lg">
+          <div>
+            <h1 id="portada-title" class="max-w-[14ch] text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em]">Logística aérea</h1>
+            <p class="mt-brand-sm max-w-[55ch] leading-relaxed sm:text-lg">Conectando a Venezuela con el mundo.</p>
+          </div>
+
+          <CenteredCard kind="media" class="relative mt-auto isolate flex min-h-64 items-end px-brand-md py-brand-md sm:min-h-96 sm:px-brand-lg lg:min-h-[28rem]">
+            <CenteredHeroArtwork />
+            <figcaption class="relative bg-brand-navy px-brand-sm py-brand-xs text-brand-label">Imagen pendiente</figcaption>
+          </CenteredCard>
+        </section>
+
+        <section aria-label="Información de LANCARGA" class="flex flex-col">
+          {sections.map(({ part, title }) => (
+            <section aria-labelledby={`section-${part}`} class:list={[
+              'min-w-0',
+              part !== 'intro' && part !== 'vision' && 'mt-10 lg:mt-14',
+              part === 'vision' && 'mt-brand-lg lg:mt-10',
+              (part === 'values' || part === 'mission' || part === 'vision') && 'lg:grid lg:grid-cols-2 lg:gap-brand-xl',
+              part === 'services' && 'services-band relative isolate py-brand-md lg:py-brand-lg',
+              part === 'history' && 'rounded-2xl bg-brand-navy p-brand-md text-brand-white sm:rounded-3xl sm:p-brand-lg',
+            ]}>
+              <h2 id={`section-${part}`} class:list={[
+                'flex items-center gap-brand-sm font-brand-heading text-[1.625rem] font-semibold leading-tight lg:text-[2.25rem]',
+                (part === 'values' || part === 'mission' || part === 'vision') && 'lg:sticky lg:top-brand-lg lg:self-start',
+                (part === 'mission' || part === 'vision') && 'lg:col-start-2 lg:row-start-1',
+                (part === 'services' || part === 'contact') && 'justify-center text-center',
+              ]}>
+                <svg aria-hidden="true" class:list={['size-10 shrink-0', part === 'services' ? 'text-brand-navy' : 'text-brand-gold']} data-section-icon={part} viewBox="0 0 24 24" fill="none">
+                  <path d={sectionIcons[part]} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{title}</span>
+              </h2>
+              {part === 'intro' || part === 'history' ? (
+                <div class="mt-brand-md grid gap-brand-lg lg:grid-cols-2 lg:gap-brand-xl">
+                  {part === 'intro' ? (
+                    <AboutCopy part={part} />
+                  ) : (
+                    <div class="min-w-0 space-y-brand-sm text-left leading-relaxed">
+                      <p class="text-brand-label font-semibold">Texto provisional</p>
+                      {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
+                    </div>
+                  )}
+                  <div
+                    data-image-placeholder={part}
+                    class:list={[
+                      'grid aspect-video w-full place-items-center self-start rounded-xl border border-dashed text-brand-label',
+                      part === 'history' ? 'border-brand-white/40 bg-brand-white/10' : 'border-brand-gold bg-brand-gold/15',
+                    ]}
+                  >
+                    Imagen pendiente
+                  </div>
+                </div>
+              ) : part === 'services' ? (
+                <div class="mt-brand-md w-full space-y-brand-sm text-justify leading-relaxed">
+                  <p class="text-center text-brand-label font-semibold">Texto provisional</p>
+                  {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
+                </div>
+              ) : part === 'contact' ? (
+                <div class="mt-brand-md space-y-brand-md text-center leading-relaxed">
+                  <p class="text-brand-label font-semibold">Datos de contacto no confirmados</p>
+                  <dl class="grid gap-brand-md sm:grid-cols-3 [overflow-wrap:anywhere]">
+                    <div><dt class="font-semibold">Teléfono</dt><dd>+123-456-7890</dd></div>
+                    <div><dt class="font-semibold">Operaciones</dt><dd>operaciones@lancarga.com.ve</dd></div>
+                    <div><dt class="font-semibold">Comercial</dt><dd>comercial@lancarga.com.ve</dd></div>
+                  </dl>
+                </div>
+              ) : (
+                <AboutCopy part={part} />
+              )}
+            </section>
+          ))}
+        </section>
+      </main>
+      <footer class="border-t border-brand-navy/35 py-brand-md font-brand-heading font-bold tracking-widest">LANCARGA</footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .services-band::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background-color: var(--color-brand-gold);
+    /* Extend the paint, not the layout box, beyond the content margins. */
+    box-shadow: 0 0 0 100vmax var(--color-brand-gold);
+    clip-path: inset(0 -100vmax);
+  }
+</style>
