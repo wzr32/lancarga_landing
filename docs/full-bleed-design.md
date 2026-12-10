@@ -11,6 +11,8 @@ La [guía del sistema visual](design-system.md) sigue siendo la base compartida.
 
 **Criterio para móvil (incluidas las próximas variantes):** retirar las opciones visibles de la barra superior para que no crezca en varias filas. En esta variante, un ícono abre un menú a pantalla completa con fondo dorado, enlaces blancos centrados y divisores blancos, sin aumentar la altura de la barra. Queda pendiente aplicar el mismo criterio a la variante clásica en `split-screen-design`.
 
+La barra superior y el pie muestran el nombre «Lancarga» junto al isotipo. Se conserva el acceso al menú móvil.
+
 ## Criterio para revisar los otros conceptos visuales
 
 Compará el título del hero (`H1`) con los títulos de sección (`H2`) en móvil, tablet y justo antes y después de `lg`. En esta variante la jerarquía se invertía en tablet: a 768 px se veía un H1 de aproximadamente 42 px frente a H2 de 44 px. Por debajo de `lg`, redujimos los H2 en `0.625rem` (10 px con una raíz de 16 px): pasan de 32–44 px a 22–34 px. Se mantienen el H1, los H2 de escritorio (50 px) y los textos. Verificá los tamaños de cada concepto antes de trasladar el ajuste; no lo apliques al sistema compartido.

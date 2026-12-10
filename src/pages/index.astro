@@ -4,6 +4,7 @@ import BrandFonts from '../components/BrandFonts.astro';
 import FullBleedHero from '../components/FullBleedHero.astro';
 import FullBleedSectionTitle from '../components/FullBleedSectionTitle.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import LandingBrand from '../components/LandingBrand.astro';
 import '../styles/design-system.css';
 
 const sections = [
@@ -33,15 +34,17 @@ const divider = 'border-b-[3px] border-brand-gold';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="description" content="LANCARGA · Logística aérea." />
-    <title>LANCARGA · Logística aérea</title>
+    <meta name="description" content="Lancarga · Logística aérea." />
+    <title>Lancarga · Logística aérea</title>
     <BrandFonts />
   </head>
   <body class="bg-brand-white font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white has-[#mobile-navigation[open]]:overflow-hidden">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-brand-white focus:px-brand-sm focus:py-brand-xs focus:outline-2">Ir al contenido</a>
     <header data-landing-navbar class="relative z-10 border-b border-brand-gold/50 bg-brand-navy text-brand-white">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-x-brand-sm px-brand-md py-brand-xs sm:px-brand-xl lg:gap-x-brand-lg">
-        <a href="/" aria-label="LANCARGA, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">LANCARGA</a>
+        <a href="/" aria-label="Lancarga, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">
+          <LandingBrand loading="eager" />
+        </a>
         <nav aria-label="Secciones de la página" class="hidden lg:block">
           <ul class="flex flex-wrap gap-x-brand-md">
             {sections.map(({ id, title }) => (
@@ -157,7 +160,9 @@ const divider = 'border-b-[3px] border-brand-gold';
       </div>
     </main>
     <footer class="bg-brand-navy text-brand-white">
-      <div class="mx-auto max-w-7xl px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl">LANCARGA</div>
+      <div class="mx-auto max-w-7xl px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl">
+        <LandingBrand />
+      </div>
     </footer>
   </body>
 </html>
