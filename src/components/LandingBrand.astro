@@ -1,12 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import brandMark from '../assets/lancarga_logo_iso.webp';
+import colorMark from '../assets/lancarga_logo_iso.webp';
+import whiteMark from '../assets/lancarga_logo_iso_white.webp';
 
 interface Props {
   loading?: 'eager' | 'lazy';
+  mark?: 'color' | 'white';
 }
 
-const { loading = 'lazy' } = Astro.props;
+const { loading = 'lazy', mark = 'color' } = Astro.props;
+const brandMark = mark === 'white' ? whiteMark : colorMark;
 ---
 
 <span class="inline-flex items-center gap-2">
