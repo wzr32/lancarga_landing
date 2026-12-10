@@ -12,6 +12,8 @@ Solo la card visual en escritorio usa un valor propio (`rounded-[3rem]`). No se 
 
 ## Uso
 
+La barra superior y el pie muestran el nombre «Lancarga» junto al isotipo, sin agregar un menú.
+
 La altura mínima de la portada es `100dvh` menos la altura de la barra superior y el margen superior de la página. En pantallas bajas, la sección puede crecer sin recortar el contenido. El banner se alinea al fondo de la sección con 30 px de separación y conserva sus alturas mínimas de 256 px, 384 px desde `sm` y 448 px desde `lg`. Usa [`CenteredCard`](../src/components/CenteredCard.astro) con `kind="media"`: marco marino, recorte para la imagen y pie blanco. La imagen de portada es un marcador original. El titular y el bloque visual reproducen la jerarquía de la referencia sin copiar su marca ni agregar un CTA.
 
 Las secciones se apilan en una sola columna, con el texto del brochure en azul marino directamente sobre el fondo marfil. En esta variante, los títulos de sección usan 26 px en pantallas angostas y 36 px desde `lg`. Llevan un ícono decorativo a la izquierda, centrado verticalmente y separado 16 px. Consultá la [guía de revisión de landings](landing-review-guide.md) para ver las diferencias respecto del ritmo anterior y cómo compararlas con otras versiones. Nuestros Servicios y Nuestra Trayectoria reutilizan los dos párrafos de muestra, rotulados como «Texto provisional». Contacto muestra los datos del brochure como texto sin enlaces y los marca como no confirmados.

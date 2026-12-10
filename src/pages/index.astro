@@ -3,6 +3,7 @@ import AboutCopy from '../components/AboutCopy.astro';
 import BrandFonts from '../components/BrandFonts.astro';
 import CenteredCard from '../components/CenteredCard.astro';
 import CenteredHeroArtwork from '../components/CenteredHeroArtwork.astro';
+import LandingBrand from '../components/LandingBrand.astro';
 import '../styles/design-system.css';
 
 const sections = [
@@ -38,8 +39,8 @@ const placeholderParagraphs = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="description" content="LANCARGA · Logística aérea." />
-    <title>LANCARGA · Logística aérea</title>
+    <meta name="description" content="Lancarga · Logística aérea." />
+    <title>Lancarga · Logística aérea</title>
     <BrandFonts />
   </head>
   <body class="bg-[#F5F1E8] font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white">
@@ -48,7 +49,9 @@ const placeholderParagraphs = [
       class="mx-auto my-[var(--landing-top-gap)] w-[calc(100%-2rem)] max-w-7xl [--landing-header-height:4rem] [--landing-top-gap:var(--spacing-brand-sm)] sm:px-brand-xl sm:[--landing-top-gap:var(--spacing-brand-md)] lg:w-[calc(100%-5rem)]"
     >
       <header class="flex min-h-[var(--landing-header-height)] items-center">
-        <a href="/" aria-label="LANCARGA, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">LANCARGA</a>
+        <a href="/" aria-label="Lancarga, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">
+          <LandingBrand loading="eager" />
+        </a>
       </header>
       <main class="pb-brand-xl">
         <section aria-labelledby="portada-title" class="flex mb-brand-md min-h-[calc(100dvh-var(--landing-header-height)-var(--landing-top-gap))] flex-col gap-brand-lg pb-[30px] pt-brand-md sm:gap-brand-xl sm:pt-brand-xl lg:mb-brand-lg">
@@ -125,7 +128,9 @@ const placeholderParagraphs = [
           ))}
         </section>
       </main>
-      <footer class="border-t border-brand-navy/35 py-brand-md font-brand-heading font-bold tracking-widest">LANCARGA</footer>
+      <footer class="border-t border-brand-navy/35 py-brand-md font-brand-heading font-bold tracking-widest">
+        <LandingBrand />
+      </footer>
     </div>
   </body>
 </html>
