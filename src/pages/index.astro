@@ -69,10 +69,10 @@ const sections = [
   </head>
   <body class="bg-brand-white font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-brand-white focus:px-brand-sm focus:py-brand-xs focus:outline-2">Ir al contenido</a>
-    <header class="border-b border-brand-gold/60">
+    <header data-split-header class="border-b border-brand-gold/60">
       <div class="flex flex-wrap items-center justify-between gap-x-brand-md px-brand-md py-brand-xs sm:px-brand-xl lg:px-[clamp(2rem,5vw,6rem)]">
         <a href="/" aria-label="LANCARGA, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">LANCARGA</a>
-        <nav aria-label="Secciones de la página">
+        <nav class="hidden lg:block" aria-label="Secciones de la página">
           <ul class="flex flex-wrap items-center gap-x-brand-md">
             {sections.map(({ id, title }) => (
               <li>
@@ -84,7 +84,7 @@ const sections = [
       </div>
     </header>
     <main id="contenido">
-      <div class="lg:flex lg:min-h-[calc(100svh-3.75rem)] lg:flex-col">
+      <div data-split-hero class="flex min-h-[calc(100dvh-var(--split-header-height,calc(3.75rem+1px)))] flex-col">
         <SplitSection id="portada" title="Logística aérea" imageLabel="Portada" imageTone="dark" hero />
       </div>
       {sections.map((section) => (
@@ -116,5 +116,18 @@ const sections = [
       ))}
     </main>
     <footer class="border-t border-brand-gold/60 px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl lg:px-[clamp(2rem,5vw,6rem)]">LANCARGA</footer>
+    <script>
+      const header = document.querySelector('[data-split-header]');
+      const hero = document.querySelector<HTMLElement>('[data-split-hero]');
+
+      if (header && hero) {
+        const updateHeaderHeight = () => {
+          hero.style.setProperty('--split-header-height', `${header.getBoundingClientRect().height}px`);
+        };
+
+        updateHeaderHeight();
+        new ResizeObserver(updateHeaderHeight).observe(header, { box: 'border-box' });
+      }
+    </script>
   </body>
 </html>

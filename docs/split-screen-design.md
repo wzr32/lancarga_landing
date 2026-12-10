@@ -3,6 +3,7 @@
 Esta variante parte de la [guía del sistema visual](design-system.md), pero su composición no forma parte del sistema base.
 
 - [La portada](../src/pages/index.astro) reutiliza [`SplitSection`](../src/components/SplitSection.astro) para alternar texto e imagen en escritorio. En pantallas angostas se apilan, con texto primero.
+- Por debajo de `lg`, la barra superior muestra solo la marca: oculta los enlaces sin agregar un menú. El hero usa como altura mínima `100dvh` menos la altura medida de la barra; las demás secciones tienen un mínimo de `100dvh`. Todas pueden crecer si el contenido no entra.
 - En escritorio, el título de portada llega a 112 px y los de sección usan 50 px. Los tamaños de tablet y móvil son provisionales.
 - Los títulos de sección, salvo el de portada, llevan una base del ancho del texto en dorado apagado: separación de 8 px, altura de 5 px e inclinación horizontal de 20°.
 - Los paneles son marcadores de imagen. **¿Quiénes somos?**, **Misión / Visión** y **Valores** ocupan tres bloques split independientes. Misión y Visión comparten el segundo bloque, con títulos del mismo tamaño que los de sección (50 px en escritorio), sin definir una escala de subtítulos. El contenido reproduce las páginas 2–5 de `Brochure Lancarga .pdf` en [`AboutCopy`](../src/components/AboutCopy.astro).
