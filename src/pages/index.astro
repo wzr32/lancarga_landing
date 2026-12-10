@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/landing/hero-avion-entre-muelles.webp';
+import aboutImage from '../assets/landing/quienes-somos-terminal-aerea.webp';
+import historyImage from '../assets/landing/trayectoria-operacion-en-pista.webp';
 import AboutCopy from '../components/AboutCopy.astro';
 import BrandFonts from '../components/BrandFonts.astro';
 import CenteredCard from '../components/CenteredCard.astro';
-import CenteredHeroArtwork from '../components/CenteredHeroArtwork.astro';
 import LandingBrand from '../components/LandingBrand.astro';
 import '../styles/design-system.css';
 
@@ -25,6 +28,11 @@ const sectionIcons = {
   history: 'M2 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm16-12a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h3m-9 6 3-3 3 3',
   contact: 'M7 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-2l-5-2-1.5 2a12 12 0 0 1-7.5-7.5L9 8 7 3Z',
 } as const;
+
+const sectionImages = {
+  intro: { src: aboutImage, alt: 'Personal de tierra carga un palé en un avión.' },
+  history: { src: historyImage, alt: 'Un avión de carga en pista, rodeado de equipos de tierra.' },
+};
 
 const placeholderParagraphs = [
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
@@ -60,9 +68,8 @@ const placeholderParagraphs = [
             <p class="mt-brand-sm max-w-[55ch] leading-relaxed sm:text-lg">Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia.</p>
           </div>
 
-          <CenteredCard kind="media" class="relative mt-auto isolate flex min-h-64 items-end px-brand-md py-brand-md sm:min-h-96 sm:px-brand-lg lg:min-h-[28rem]">
-            <CenteredHeroArtwork />
-            <figcaption class="relative bg-brand-navy px-brand-sm py-brand-xs text-brand-label">Imagen pendiente</figcaption>
+          <CenteredCard kind="media" class="relative mt-auto min-h-64 sm:min-h-96 lg:min-h-[28rem]">
+            <Image src={heroImage} alt="" format="webp" loading="eager" fetchpriority="high" class="absolute inset-0 size-full object-cover grayscale" />
           </CenteredCard>
         </section>
 
@@ -74,7 +81,6 @@ const placeholderParagraphs = [
               part === 'vision' && 'mt-brand-lg lg:mt-10',
               (part === 'values' || part === 'mission' || part === 'vision') && 'lg:grid lg:grid-cols-2 lg:gap-brand-xl',
               part === 'services' && 'services-band relative isolate py-brand-md lg:py-brand-lg',
-              part === 'history' && 'rounded-2xl bg-brand-navy p-brand-md text-brand-white sm:rounded-3xl sm:p-brand-lg',
             ]}>
               <h2 id={`section-${part}`} class:list={[
                 'flex items-center gap-brand-sm font-brand-heading text-[1.625rem] font-semibold leading-tight lg:text-[2.25rem]',
@@ -88,7 +94,10 @@ const placeholderParagraphs = [
                 <span>{title}</span>
               </h2>
               {part === 'intro' || part === 'history' ? (
-                <div class="mt-brand-md grid gap-brand-lg lg:grid-cols-2 lg:gap-brand-xl">
+                <div class:list={[
+                  'mt-brand-md grid gap-brand-lg lg:grid-cols-2 lg:gap-brand-xl',
+                  part === 'history' && 'rounded-2xl bg-brand-navy p-brand-md text-brand-white sm:rounded-3xl sm:p-brand-lg',
+                ]}>
                   {part === 'intro' ? (
                     <AboutCopy part={part} />
                   ) : (
@@ -97,14 +106,9 @@ const placeholderParagraphs = [
                       {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
                     </div>
                   )}
-                  <div
-                    data-image-placeholder={part}
-                    class:list={[
-                      'grid aspect-video w-full place-items-center self-start rounded-xl border border-dashed text-brand-label',
-                      part === 'history' ? 'border-brand-white/40 bg-brand-white/10' : 'border-brand-gold bg-brand-gold/15',
-                    ]}
-                  >
-                    Imagen pendiente
+                  <div class="relative aspect-video w-full self-start overflow-hidden rounded-xl">
+                    <Image {...sectionImages[part]} format="webp" loading="lazy" class="absolute inset-0 size-full object-cover" />
+                    <div aria-hidden="true" class:list={['pointer-events-none absolute inset-0', part === 'history' ? 'bg-black/15' : 'bg-black/40']}></div>
                   </div>
                 </div>
               ) : part === 'services' ? (
