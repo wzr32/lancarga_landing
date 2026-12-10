@@ -88,7 +88,14 @@ const sections = [
     </header>
     <main id="contenido">
       <div data-split-hero class="flex min-h-[calc(100dvh-var(--split-header-height,calc(3.75rem+1px)))] flex-col">
-        <SplitSection id="portada" title="Logística aérea" imageLabel="Portada" imageTone="dark" hero />
+        <SplitSection
+          id="portada"
+          title="Transporte y logística de carga aérea"
+          copy="Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia."
+          imageLabel="Portada"
+          imageTone="dark"
+          hero
+        />
       </div>
       {sections.map((section) => (
         <SplitSection {...section}>
