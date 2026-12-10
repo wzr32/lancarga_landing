@@ -7,7 +7,7 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<h2 id={id} class="font-brand-heading text-[clamp(2rem,6vw,2.75rem)] leading-[1.06] font-semibold tracking-[-0.035em] lg:text-[3.125rem]">
+<h2 id={id} class="font-brand-heading text-[calc(clamp(2rem,6vw,2.75rem)-0.625rem)] leading-[1.06] font-semibold tracking-[-0.035em] lg:text-[3.125rem]">
   <span class="inline-flex max-w-full flex-col align-top">
     {title}
     <span data-full-bleed-title-rule aria-hidden="true" class="mt-[4px] block h-[2px] w-full bg-brand-gold"></span>
