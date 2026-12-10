@@ -1,4 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import missionImage from '../assets/landing/mision-operacion-en-pista.webp';
+import aboutImage from '../assets/landing/quienes-somos-terminal-aerea.webp';
+import aircraftLoadingImage from '../assets/landing/servicio-carga-en-aeronave.webp';
+import palletPreparationImage from '../assets/landing/servicio-preparacion-de-pales.webp';
+import cargoTransferImage from '../assets/landing/servicio-traslado-de-carga.webp';
+import visionImage from '../assets/landing/vision-conexion-aerea.webp';
 import AboutCopy from '../components/AboutCopy.astro';
 import BrandFonts from '../components/BrandFonts.astro';
 import FullBleedHero from '../components/FullBleedHero.astro';
@@ -16,6 +23,20 @@ const sections = [
   { id: 'trayectoria', title: 'Nuestra Trayectoria' },
   { id: 'contacto', title: 'Contacto' },
 ];
+
+const sectionImages = {
+  'quienes-somos': { src: aboutImage, alt: 'Personal de tierra carga un palé en un avión.' },
+  mision: { src: missionImage, alt: 'Un avión de carga en pista, rodeado de equipos de tierra.' },
+  vision: { src: visionImage, alt: 'Vista aérea de un avión entre dos muelles de contenedores.' },
+};
+
+const serviceImages = [
+  { src: cargoTransferImage, alt: 'Un tractor remolca palés de carga junto a un avión.' },
+  { src: aircraftLoadingImage, alt: 'Operarios elevan un palé hasta la bodega del avión.' },
+  { src: palletPreparationImage, alt: 'Operarios aseguran un palé con una red en un almacén.' },
+];
+
+const photoCover = 'absolute inset-0 size-full object-cover';
 
 const placeholderParagraphs = [
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
@@ -105,9 +126,9 @@ const divider = 'border-b-[3px] border-brand-gold';
                     data-about-image={id === 'quienes-somos' ? '' : undefined}
                     data-mission-image={id === 'mision' ? '' : undefined}
                     data-vision-image={id === 'vision' ? '' : undefined}
-                    class:list={['min-w-0 self-stretch', id === 'vision' && 'lg:col-start-1 lg:row-start-1']}
+                    class:list={['relative min-h-64 min-w-0 self-stretch overflow-hidden', id === 'vision' && 'lg:col-start-1 lg:row-start-1']}
                   >
-                    <ImagePlaceholder label={'Imagen pendiente · ' + title} class="h-full min-h-64" />
+                    <Image {...sectionImages[id]} format="webp" loading="lazy" class={photoCover} />
                   </div>
                 </div>
               ) : id === 'trayectoria' ? (
@@ -135,9 +156,11 @@ const divider = 'border-b-[3px] border-brand-gold';
                         {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
                       </div>
                       <div data-service-bento class="mt-brand-lg grid w-full gap-brand-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:grid-rows-2">
-                        <ImagePlaceholder label="Imagen pendiente · Servicio 1" class="sm:row-span-2" />
-                        <ImagePlaceholder label="Imagen pendiente · Servicio 2" />
-                        <ImagePlaceholder label="Imagen pendiente · Servicio 3" />
+                        {serviceImages.map(({ src, alt }, index) => (
+                          <div class:list={['relative min-h-44 min-w-0 overflow-hidden', index === 0 && 'sm:row-span-2']}>
+                            <Image src={src} alt={alt} format="webp" loading="lazy" class={photoCover} />
+                          </div>
+                        ))}
                       </div>
                     </>
                   )}

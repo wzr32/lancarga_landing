@@ -1,30 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/landing/hero-logistica-aerea.webp';
+---
+
 <section
   data-full-bleed-hero
   id="portada"
   aria-labelledby="portada-title"
-  class="relative isolate flex min-h-[max(0px,calc(100dvh-var(--landing-navbar-height,61px)))] items-end overflow-hidden bg-brand-navy text-brand-white"
+  class="relative isolate flex min-h-[max(0px,calc(100dvh-var(--landing-navbar-height,61px)))] w-full items-end overflow-hidden bg-brand-navy text-brand-white"
 >
-  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 -z-20 size-full text-brand-gold" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" fill="none">
-    <defs>
-      <pattern id="air-grid" width="96" height="96" patternUnits="userSpaceOnUse">
-        <path d="M96 0H0v96" stroke="currentColor" stroke-opacity=".16" />
-      </pattern>
-    </defs>
-    <rect width="1440" height="840" fill="url(#air-grid)" />
-    <circle cx="1110" cy="382" r="252" stroke="currentColor" stroke-opacity=".35" />
-    <circle cx="1110" cy="382" r="186" stroke="currentColor" stroke-opacity=".3" />
-    <ellipse cx="1110" cy="382" rx="100" ry="252" stroke="currentColor" stroke-opacity=".28" />
-    <path d="M858 382h504M924 221c106 57 262 57 371 0M924 543c106-57 262-57 371 0" stroke="currentColor" stroke-opacity=".35" />
-    <path d="M-70 734C305 723 465 374 834 375c188 1 348 74 607-186" stroke="currentColor" stroke-width="2" stroke-opacity=".8" />
-    <circle cx="834" cy="375" r="7" fill="currentColor" />
-    <circle cx="1110" cy="361" r="5" fill="currentColor" />
-    <path d="M1110 340v42m-21-21h42" stroke="currentColor" stroke-opacity=".75" />
-  </svg>
-  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-t from-brand-navy via-brand-navy/85 to-brand-navy/15 sm:bg-linear-to-r"></div>
+  <Image
+    src={heroImage}
+    alt=""
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+    class="pointer-events-none absolute inset-0 -z-20 size-full scale-105 object-cover blur-[2px]"
+  />
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-black/50"></div>
 
   <div class="mx-auto w-full max-w-7xl px-brand-md pt-[clamp(4rem,14svh,12rem)] pb-brand-xl sm:px-brand-xl sm:pb-[clamp(4rem,14svh,10rem)]">
-    <h1 id="portada-title" class="max-w-[12ch] text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em] lg:max-w-2/3">Transporte y logística de carga aérea</h1>
-    <p class="mt-brand-md max-w-[55ch] leading-relaxed sm:text-lg">Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia.</p>
-    <p class="mt-brand-md text-brand-label">Imagen pendiente</p>
+    <h1 id="portada-title" class="max-w-[12ch] text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em] text-shadow-lg text-shadow-black lg:max-w-2/3">Transporte y logística de carga aérea</h1>
+    <p class="mt-brand-md max-w-[55ch] leading-relaxed text-shadow-lg text-shadow-black sm:text-lg">Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia.</p>
   </div>
 </section>
