@@ -13,3 +13,11 @@ const { id, title } = Astro.props;
     <span data-full-bleed-title-rule aria-hidden="true" class="mt-[4px] block h-[2px] w-full bg-brand-gold"></span>
   </span>
 </h2>
+
+<style>
+  @media (min-width: 128rem) {
+    h2 {
+      font-size: clamp(3.125rem, 2.45vw, 5.875rem);
+    }
+  }
+</style>

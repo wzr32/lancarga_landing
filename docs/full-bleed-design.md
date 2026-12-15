@@ -15,6 +15,12 @@ La barra superior y el pie muestran el nombre «Lancarga» junto al isotipo. Se 
 
 ## Criterio para revisar los otros conceptos visuales
 
-Compará el título del hero (`H1`) con los títulos de sección (`H2`) en móvil, tablet y justo antes y después de `lg`. En esta variante la jerarquía se invertía en tablet: a 768 px se veía un H1 de aproximadamente 42 px frente a H2 de 44 px. Por debajo de `lg`, redujimos los H2 en `0.625rem` (10 px con una raíz de 16 px): pasan de 32–44 px a 22–34 px. Se mantienen el H1, los H2 de escritorio (50 px) y los textos. Verificá los tamaños de cada concepto antes de trasladar el ajuste; no lo apliques al sistema compartido.
+Compará el título del hero (`H1`) con los títulos de sección (`H2`) en móvil, tablet y justo antes y después de `lg`. En esta variante la jerarquía se invertía en tablet: a 768 px se veía un H1 de aproximadamente 42 px frente a H2 de 44 px. Por debajo de `lg`, redujimos los H2 en `0.625rem` (10 px con una raíz de 16 px): pasan de 32–44 px a 22–34 px. Este ajuste no modifica el H1, los H2 de escritorio estándar (50 px) ni los textos. Verificá los tamaños de cada concepto antes de trasladar el ajuste; no lo apliques al sistema compartido.
+
+## Pantallas amplias (2560×1440 y 3840×2160)
+
+A partir de `128rem` (2048 px con raíz de 16 px), solo esta variante amplía el marco interior, los títulos, el texto y el espaciado de las secciones. A 2560 y 3840 px el marco pasa a 1536 y 2112 px, respectivamente; el ancho de lectura sigue acotado en caracteres. Las fotos de las secciones y el bento ganan altura mínima sin cambiar el recorte ni la disposición. El hero conserva la altura disponible del viewport y no se fijan alturas para las secciones.
+
+Con la página sirviéndose en `http://127.0.0.1:4322/`, ejecutá `node scripts/check-full-bleed-wide-layout.mjs` para comprobar tamaños, alineación y desbordamiento en ambos formatos amplios, 1920×1080 y móvil. Usa Firefox por defecto; con otro navegador compatible con WebDriver BiDi basado en Firefox, indicá su ejecutable en `BROWSER`. Pasá otra URL local como primer argumento si el puerto es distinto.
 
 Para previsualizar, ejecutá `pnpm dev` y abrí `/`. Esta variante no reemplaza la rama `split-screen-design`.
