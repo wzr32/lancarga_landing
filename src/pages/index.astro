@@ -63,7 +63,7 @@ const divider = 'border-b-[3px] border-brand-gold';
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-brand-white focus:px-brand-sm focus:py-brand-xs focus:outline-2">Ir al contenido</a>
     <header data-landing-navbar class="relative z-10 border-b border-brand-gold/50 bg-brand-navy text-brand-white">
       <div class="landing-frame mx-auto flex max-w-7xl items-center justify-between gap-x-brand-sm px-brand-md py-brand-xs sm:px-brand-xl lg:gap-x-brand-lg">
-        <a href="/" aria-label="Lancarga, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">
+        <a data-landing-navbar-brand href="/" aria-label="Lancarga, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">
           <LandingBrand loading="eager" mark="white" />
         </a>
         <nav aria-label="Secciones de la página" class="hidden lg:block">
@@ -204,7 +204,18 @@ const divider = 'border-b-[3px] border-brand-gold';
       font-size: clamp(1rem, 0.5vw + 0.36rem, 1.5625rem);
     }
 
-    [data-landing-navbar] .text-brand-label,
+    [data-landing-navbar-brand] {
+      font-size: clamp(1.125rem, 0.46875vw + 0.625rem, 1.75rem);
+    }
+
+    [data-landing-navbar-brand] :global(img) {
+      height: clamp(2.25rem, 1.25vw + 0.75rem, 3.75rem);
+    }
+
+    [data-landing-navbar] nav .text-brand-label {
+      font-size: clamp(0.875rem, 0.46875vw + 0.375rem, 1.5rem);
+    }
+
     [data-reading-sections] .text-brand-label {
       font-size: clamp(0.875rem, 0.375vw + 0.395rem, 1.3125rem);
     }

@@ -21,6 +21,8 @@ Compará el título del hero (`H1`) con los títulos de sección (`H2`) en móvi
 
 A partir de `128rem` (2048 px con raíz de 16 px), solo esta variante amplía el marco interior, los títulos, el texto y el espaciado de las secciones. A 2560 y 3840 px el marco pasa a 1536 y 2112 px, respectivamente; el ancho de lectura sigue acotado en caracteres. Las fotos de las secciones y el bento ganan altura mínima sin cambiar el recorte ni la disposición. El hero conserva la altura disponible del viewport y no se fijan alturas para las secciones.
 
+Desde ese mismo umbral, la barra superior escala de forma fluida: a 2560×1440 el isotipo mide 44 px de alto, el nombre «Lancarga» usa 22 px y los enlaces usan 18 px; a 3840×2160 pasan a 60, 28 y 24 px, respectivamente. En 1920×1080 y móvil se conservan los tamaños de 36 px para el isotipo y 18 px para el nombre, y los enlaces de escritorio siguen en 14 px a 1920×1080. La barra crece sin altura fija, el hero sigue llegando al borde inferior del viewport y el pie no cambia.
+
 Con la página sirviéndose en `http://127.0.0.1:4322/`, ejecutá `node scripts/check-full-bleed-wide-layout.mjs` para comprobar tamaños, alineación y desbordamiento en ambos formatos amplios, 1920×1080 y móvil. Usa Firefox por defecto; con otro navegador compatible con WebDriver BiDi basado en Firefox, indicá su ejecutable en `BROWSER`. Pasá otra URL local como primer argumento si el puerto es distinto.
 
 Para previsualizar, ejecutá `pnpm dev` y abrí `/`. Esta variante no reemplaza la rama `split-screen-design`.

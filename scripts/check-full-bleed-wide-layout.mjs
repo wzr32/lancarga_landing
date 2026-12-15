@@ -61,9 +61,14 @@ try {
 
   await send('session.new', { capabilities: {} });
   const { contexts: [{ context }] } = await send('browsingContext.getTree');
-  const cases = [[390, 844], [1920, 1080], [2560, 1440], [3840, 2160]];
+  const cases = [
+    { width: 390, height: 844, logo: 36, wordmark: 18, link: 14, desktopNav: false },
+    { width: 1920, height: 1080, logo: 36, wordmark: 18, link: 14, desktopNav: true },
+    { width: 2560, height: 1440, logo: 44, wordmark: 22, link: 18, desktopNav: true },
+    { width: 3840, height: 2160, logo: 60, wordmark: 28, link: 24, desktopNav: true },
+  ];
   const samples = [];
-  for (const [width, height] of cases) {
+  for (const { width, height } of cases) {
     await send('browsingContext.setViewport', { context, viewport: { width, height } });
     await send('browsingContext.navigate', { context, url, wait: 'interactive' });
     const result = await send('script.evaluate', {
@@ -77,7 +82,17 @@ try {
     console.log(`${width}×${height}: ${JSON.stringify(sample)}`);
   }
 
-  for (const sample of samples) {
+  for (const [index, sample] of samples.entries()) {
+    const { logo, wordmark, link, desktopNav } = cases[index];
+    const size = `${sample.width}×${sample.height}`;
+    assert.deepEqual(
+      [sample.navbarLogo, sample.navbarWordmark, sample.navbarLinkSizes, sample.desktopNav],
+      [logo, wordmark, Array(7).fill(link), desktopNav],
+      `${size}: navbar isotipo, wordmark, link sizes and desktop nav visibility`,
+    );
+    assert.equal(sample.navbarTop, 0, `${size}: navbar must start at the top of the viewport`);
+    assert.ok(Math.abs(sample.navbarBottom - sample.heroTop) <= 1, `${size}: hero must start just below the navbar`);
+    assert.ok(Math.abs(sample.navbarBrandLeft - sample.sectionLeft) <= 1, `${size}: navbar must keep the reading-frame margin`);
     assert.equal(sample.scrollWidth, sample.width, 'page must not overflow horizontally');
     assert.equal(sample.h1Count, 1);
     assert.equal(sample.h2Count, 7);
@@ -94,8 +109,11 @@ try {
   const [mobile, desktop, ...wide] = samples;
   assert.deepEqual([mobile.h1, mobile.h2, mobile.copy, mobile.padding, mobile.frame, mobile.bentoColumns], [40, 22, 16, 48, 390, 1]);
   assert.deepEqual([desktop.h1, desktop.h2, desktop.copy, desktop.padding, desktop.frame, desktop.bentoColumns], [80, 50, 16, 112, 1280, 2]);
+  assert.deepEqual([mobile.navbarHeight, desktop.navbarHeight], [61, 61], 'default navbar height must stay unchanged');
   let previous = desktop;
   for (const sample of wide) {
+    // The existing 44px hit target determines height until the isotipo exceeds it.
+    assert.equal(sample.navbarHeight, desktop.navbarHeight + Math.max(0, sample.navbarLogo - 44), `${sample.width}px: navbar should grow only as needed to fit the brand`);
     assert.ok(sample.h1 >= previous.h1 * 1.15, `${sample.width}px: hero title should grow materially`);
     assert.ok(sample.h2 >= previous.h2 * 1.15, `${sample.width}px: section titles should grow materially`);
     assert.ok(sample.copy >= previous.copy + 2, `${sample.width}px: body copy should grow`);
@@ -119,6 +137,8 @@ async function measure() {
   const rect = selector => element(selector).getBoundingClientRect();
   const css = selector => getComputedStyle(element(selector));
   const fontSize = selector => Number.parseFloat(css(selector).fontSize);
+  const navbar = '[data-landing-navbar]';
+  const navbarRect = rect(navbar);
   const copy = element('#quienes-somos [data-brochure-copy]');
   const ruler = document.createElement('span');
   ruler.style.cssText = 'position:absolute; width:1ch;';
@@ -132,6 +152,12 @@ async function measure() {
     copy: fontSize('#quienes-somos [data-brochure-copy]'), copyWidth: copy.getBoundingClientRect().width, copyCh,
     padding: Number.parseFloat(css('#quienes-somos').paddingBlockStart),
     frame: element('#quienes-somos').parentElement.getBoundingClientRect().width,
+    navbarTop: navbarRect.top, navbarBottom: navbarRect.bottom, navbarHeight: navbarRect.height,
+    navbarBrandLeft: rect(`${navbar} a[href="/"]`).left,
+    navbarLogo: Number.parseFloat(css(`${navbar} a[href="/"] img`).height),
+    navbarWordmark: fontSize(`${navbar} a[href="/"] > span > span`),
+    navbarLinkSizes: Array.from(document.querySelectorAll(`${navbar} nav a`), link => Number.parseFloat(getComputedStyle(link).fontSize)),
+    desktopNav: css(`${navbar} nav`).display !== 'none',
     heroTop: rect('#portada').top, heroBottom: rect('#portada').bottom,
     titleTop: rect('h1').top, leadBottom: rect('#portada p').bottom,
     heroContentLeft: rect('h1').left, sectionLeft: rect('#quienes-somos').left,
