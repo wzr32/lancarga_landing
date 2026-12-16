@@ -43,7 +43,7 @@ const placeholderParagraphs = [
   'Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 ];
 
-const readingFrame = 'mx-auto w-full max-w-7xl px-brand-md sm:px-brand-xl';
+const readingFrame = 'landing-frame mx-auto w-full max-w-7xl px-brand-md sm:px-brand-xl';
 const sectionSpace = 'scroll-mt-brand-md py-brand-xl lg:py-[clamp(3rem,7vw,7rem)]';
 const divider = 'border-b-[3px] border-brand-gold';
 ---
@@ -62,8 +62,8 @@ const divider = 'border-b-[3px] border-brand-gold';
   <body class="bg-brand-white font-brand-body text-brand-body text-brand-navy selection:bg-brand-navy selection:text-brand-white has-[#mobile-navigation[open]]:overflow-hidden">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-brand-white focus:px-brand-sm focus:py-brand-xs focus:outline-2">Ir al contenido</a>
     <header data-landing-navbar class="relative z-10 border-b border-brand-gold/50 bg-brand-navy text-brand-white">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-x-brand-sm px-brand-md py-brand-xs sm:px-brand-xl lg:gap-x-brand-lg">
-        <a href="/" aria-label="Lancarga, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">
+      <div class="landing-frame mx-auto flex max-w-7xl items-center justify-between gap-x-brand-sm px-brand-md py-brand-xs sm:px-brand-xl lg:gap-x-brand-lg">
+        <a data-landing-navbar-brand href="/" aria-label="Lancarga, inicio" class="inline-flex min-h-11 items-center font-brand-heading text-lg font-bold tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4">
           <LandingBrand loading="eager" mark="white" />
         </a>
         <nav aria-label="Secciones de la página" class="hidden lg:block">
@@ -117,7 +117,7 @@ const divider = 'border-b-[3px] border-brand-gold';
               ]}
             >
               {id === 'quienes-somos' || id === 'mision' || id === 'vision' ? (
-                <div class="grid items-center gap-brand-lg lg:grid-cols-2 lg:gap-brand-xl">
+                <div class="reading-split grid items-center gap-brand-lg lg:grid-cols-2 lg:gap-brand-xl">
                   <div class:list={['min-w-0', id === 'vision' && 'flex flex-col items-end text-right lg:col-start-2 lg:row-start-1']}>
                     <FullBleedSectionTitle id={id + '-title'} title={title} />
                     <AboutCopy part={id === 'quienes-somos' ? 'intro' : id === 'mision' ? 'mission' : 'vision'} />
@@ -183,12 +183,66 @@ const divider = 'border-b-[3px] border-brand-gold';
       </div>
     </main>
     <footer class="bg-brand-navy text-brand-white">
-      <div class="mx-auto max-w-7xl px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl">
+      <div class="landing-frame mx-auto max-w-7xl px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl">
         <LandingBrand mark="white" />
       </div>
     </footer>
   </body>
 </html>
+
+<style>
+  @media (min-width: 128rem) {
+    body {
+      --landing-wide-frame: clamp(80rem, 50vw + 16rem, 132rem);
+    }
+
+    .landing-frame {
+      max-width: var(--landing-wide-frame);
+    }
+
+    [data-reading-sections] {
+      font-size: clamp(1rem, 0.5vw + 0.36rem, 1.5625rem);
+    }
+
+    [data-landing-navbar-brand] {
+      font-size: clamp(1.125rem, 0.46875vw + 0.625rem, 1.75rem);
+    }
+
+    [data-landing-navbar-brand] :global(img) {
+      height: clamp(2.25rem, 1.25vw + 0.75rem, 3.75rem);
+    }
+
+    [data-landing-navbar] nav .text-brand-label {
+      font-size: clamp(0.875rem, 0.46875vw + 0.375rem, 1.5rem);
+    }
+
+    [data-reading-sections] .text-brand-label {
+      font-size: clamp(0.875rem, 0.375vw + 0.395rem, 1.3125rem);
+    }
+
+    [data-reading-sections] > div > section {
+      padding-block: clamp(7rem, 3.125vw + 3rem, 11rem);
+    }
+
+    .reading-split {
+      column-gap: clamp(3rem, 4vw - 2.12rem, 7.5rem);
+    }
+
+    [data-about-image],
+    [data-mission-image],
+    [data-vision-image] {
+      min-block-size: clamp(16rem, 15vw + 2rem, 38rem);
+    }
+
+    [data-service-bento] > div {
+      min-block-size: clamp(11rem, 12.5vw - 5rem, 24rem);
+    }
+
+    [data-reading-sections] :global([data-brochure-copy='values'] li) {
+      max-inline-size: 58ch;
+    }
+  }
+</style>
 
 <script>
   const navbar = document.querySelector<HTMLElement>('[data-landing-navbar]');
