@@ -1,0 +1,23 @@
+---
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label, class: classes } = Astro.props;
+---
+
+<figure
+  data-image-placeholder
+  aria-hidden={label ? undefined : 'true'}
+  class:list={['relative grid min-h-44 min-w-0 place-items-center overflow-hidden bg-brand-navy text-brand-gold', classes]}
+>
+  <svg aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" class="absolute inset-0 size-full">
+    <path d="M0 80h600M0 160h600M0 240h600M0 320h600M120 0v400M240 0v400M360 0v400M480 0v400" stroke="currentColor" opacity=".18" />
+    <circle cx="383" cy="164" r="108" stroke="currentColor" opacity=".4" />
+    <circle cx="383" cy="164" r="69" stroke="currentColor" opacity=".35" />
+    <path d="M0 356c139-9 162-162 319-164 106-2 167 37 281-60" stroke="currentColor" stroke-width="1.5" opacity=".72" />
+    <circle cx="319" cy="192" r="5" fill="currentColor" />
+  </svg>
+  {label && <figcaption class="relative bg-brand-navy px-brand-sm py-brand-xs text-center text-brand-label text-brand-white">{label}</figcaption>}
+</figure>

@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/landing/hero-logistica-aerea.webp';
+---
+
+<section
+  data-full-bleed-hero
+  id="portada"
+  aria-labelledby="portada-title"
+  class="relative isolate flex min-h-[max(0px,calc(100dvh-var(--landing-navbar-height,61px)))] w-full items-end overflow-hidden bg-brand-navy text-brand-white"
+>
+  <Image
+    src={heroImage}
+    alt=""
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+    class="pointer-events-none absolute inset-0 -z-20 size-full scale-105 object-cover blur-[2px]"
+  />
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-black/50"></div>
+
+  <div class="mx-auto w-full max-w-7xl px-brand-md pt-[clamp(4rem,14svh,12rem)] pb-brand-xl sm:px-brand-xl sm:pb-[clamp(4rem,14svh,10rem)]">
+    <h1 id="portada-title" class="max-w-[12ch] text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em] text-shadow-lg text-shadow-black lg:max-w-2/3">Transporte y logística de carga aérea</h1>
+    <p class="mt-brand-md max-w-[55ch] leading-relaxed text-shadow-lg text-shadow-black sm:text-lg">Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia.</p>
+  </div>
+</section>
