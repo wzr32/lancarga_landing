@@ -1,6 +1,22 @@
 ---
-import { Image } from 'astro:assets';
-import heroImage from '../assets/landing/hero-logistica-aerea.webp';
+import { getImage } from 'astro:assets';
+import landscapeMaster from '../assets/landing/hero-cargo-trial-landscape.webp';
+import portraitMaster from '../assets/landing/hero-cargo-trial-portrait.webp';
+
+const [landscape, portrait] = await Promise.all([
+  getImage({
+    src: landscapeMaster,
+    format: 'webp',
+    width: 1440,
+    widths: [768, 1024, 1440, 1920, 2560, landscapeMaster.width],
+  }),
+  getImage({
+    src: portraitMaster,
+    format: 'webp',
+    width: portraitMaster.width,
+    widths: [480, 768, 1080, portraitMaster.width],
+  }),
+]);
 ---
 
 <section
@@ -9,15 +25,27 @@ import heroImage from '../assets/landing/hero-logistica-aerea.webp';
   aria-labelledby="portada-title"
   class="relative isolate flex min-h-[max(0px,calc(100dvh-var(--landing-navbar-height,61px)))] w-full items-end overflow-hidden bg-brand-navy text-brand-white"
 >
-  <Image
-    src={heroImage}
-    alt=""
-    format="webp"
-    loading="eager"
-    fetchpriority="high"
-    class="pointer-events-none absolute inset-0 -z-20 size-full scale-105 object-cover blur-[2px]"
-  />
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-black/50"></div>
+  <picture class="pointer-events-none absolute inset-0 -z-20">
+    <source
+      media="(max-width: 1023px) and (orientation: portrait)"
+      type="image/webp"
+      srcset={portrait.srcSet.attribute}
+      sizes="100vw"
+    />
+    <img
+      width={landscape.attributes.width}
+      height={landscape.attributes.height}
+      src={landscape.src}
+      srcset={landscape.srcSet.attribute}
+      sizes="100vw"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="size-full object-cover"
+    />
+  </picture>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-brand-navy/95 via-brand-navy/60 to-brand-navy/15"></div>
 
   <div class="hero-frame mx-auto w-full max-w-7xl px-brand-md pt-[clamp(4rem,14svh,12rem)] pb-brand-xl sm:px-brand-xl sm:pb-[clamp(4rem,14svh,10rem)]">
     <h1 id="portada-title" class="max-w-[12ch] text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em] text-shadow-lg text-shadow-black lg:max-w-2/3">Transporte y logística de carga aérea</h1>
