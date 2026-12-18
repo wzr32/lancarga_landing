@@ -12,6 +12,7 @@ import FullBleedHero from '../components/FullBleedHero.astro';
 import FullBleedSectionTitle from '../components/FullBleedSectionTitle.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import LandingBrand from '../components/LandingBrand.astro';
+import LandingListItemHeading from '../components/LandingListItemHeading.astro';
 import '../styles/design-system.css';
 
 const sections = [
@@ -41,6 +42,7 @@ const photoCover = 'absolute inset-0 size-full object-cover';
 const services = [
   {
     title: 'Agenciamiento de Carga Internacional y GSA (LANCARGA S.A.)',
+    icon: 'flight' as const,
     details: [
       'Comercialización y gestión de espacios en vuelos regulares y cargueros.',
       'Coordinación de vuelos charter dedicados (capacidades desde 5 hasta 120 toneladas).',
@@ -49,6 +51,7 @@ const services = [
   },
   {
     title: 'Operaciones en Rampa y Manejo en Tierra (AGEQUIP S.A.)',
+    icon: 'handling' as const,
     details: [
       'Estiba, desestiba y armado/desarmado de unidades de carga aérea (ULD).',
       'Traslado interno controlado entre rampa y almacén con escolta y protocolos AVSEC.',
@@ -56,6 +59,7 @@ const services = [
   },
   {
     title: 'Almacenamiento In-Bond y Cadena de Frío',
+    icon: 'cold' as const,
     details: [
       'Custodia temporal en zona primaria aeroportuaria con vigilancia 24/7 y monitoreo en tiempo real.',
       'Cámaras de refrigeración especializadas para preservación estricta de productos perecederos y farmacéuticos.',
@@ -63,6 +67,7 @@ const services = [
   },
   {
     title: 'Gestión Aduanal y Tránsito Interno',
+    icon: 'customs' as const,
     details: [
       'Coordinación de trámites de importación, exportación y regímenes especiales ante la autoridad aduanera (SENIAT / SIDUNEA).',
       'Despacho ágil y entrega final garantizada para minimizar tiempos de estadía en aeropuerto.',
@@ -158,7 +163,7 @@ const divider = 'border-b-[3px] border-brand-gold';
               aria-labelledby={id + '-title'}
               tabindex="-1"
               class:list={[
-                id === 'trayectoria' ? 'scroll-mt-brand-md pt-brand-xl lg:pt-[clamp(3rem,7vw,7rem)]' : sectionSpace,
+                sectionSpace,
                 id !== 'contacto' && id !== 'trayectoria' && divider,
                 id === 'servicios' && 'text-left',
                 id === 'contacto' && 'grid items-start gap-brand-md md:grid-cols-2 md:gap-brand-xl',
@@ -196,12 +201,19 @@ const divider = 'border-b-[3px] border-brand-gold';
                   {id === 'servicios' && (
                     <>
                       <p class="mt-brand-md leading-relaxed">Integramos la gestión comercial aérea de LANCARGA S.A. con la capacidad operativa en tierra de AGEQUIP S.A. para ofrecer un servicio continuo, seguro y auditable.</p>
-                      <ul role="list" class="mt-brand-lg grid gap-x-brand-xl gap-y-brand-lg leading-relaxed sm:grid-cols-2">
-                        {services.map(({ title, details }) => (
-                          <li class="space-y-brand-xs">
-                            <h3 class="font-brand-heading font-semibold">{title}</h3>
-                            <ul class="list-disc space-y-brand-xs ps-brand-md">
-                              {details.map((detail) => <li>{detail}</li>)}
+                      <ul role="list" class="mt-brand-xl grid grid-cols-1 gap-x-brand-xl gap-y-brand-xl leading-relaxed lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-md))] lg:grid-cols-2">
+                        {services.map(({ title, icon, details }) => (
+                          <li class="space-y-brand-sm">
+                            <LandingListItemHeading title={title} icon={icon} />
+                            <ul role="list" class="space-y-brand-xs ps-brand-xs">
+                              {details.map((detail) => (
+                                <li class="flex items-start gap-brand-xs">
+                                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-[0.375em] size-[0.85em] shrink-0 text-brand-gold">
+                                    <path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                  <span>{detail}</span>
+                                </li>
+                              ))}
                             </ul>
                           </li>
                         ))}
@@ -230,8 +242,9 @@ const divider = 'border-b-[3px] border-brand-gold';
               )}
             </section>
             {id === 'trayectoria' && (
-              <section aria-labelledby="respaldo-operativo-title" class:list={[sectionSpace, divider, 'bg-brand-white']}>
-                <div class={readingFrame}>
+              <section aria-labelledby="respaldo-operativo-title" class:list={[readingFrame, sectionSpace, 'relative bg-brand-white']}>
+                <div aria-hidden="true" class="pointer-events-none absolute inset-x-brand-md inset-y-0 border-y-[3px] border-brand-gold sm:inset-x-brand-xl"></div>
+                <div>
                   <FullBleedSectionTitle id="respaldo-operativo-title" title="Respaldo Operativo" />
                   <p class="mt-brand-md leading-relaxed">Nuestra alianza une décadas de conocimiento técnico en la zona primaria del Aeropuerto Internacional de Maiquetía (CCS) con una visión moderna de conectividad global. No improvisamos: ejecutamos operaciones críticas respaldadas por procesos auditados y relaciones consolidadas con las principales aerolíneas internacionales.</p>
                   <h3 id="hitos-y-pilares" class="mt-brand-xl text-center font-brand-heading text-brand-section leading-tight font-semibold lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
@@ -305,10 +318,6 @@ const divider = 'border-b-[3px] border-brand-gold';
 
     [data-reading-sections] > div > section {
       padding-block: clamp(7rem, 3.125vw + 3rem, 11rem);
-    }
-
-    #trayectoria {
-      padding-block-end: 0;
     }
 
     .reading-split {
