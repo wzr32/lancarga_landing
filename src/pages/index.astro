@@ -247,7 +247,7 @@ const divider = 'border-b-[3px] border-brand-gold';
                 <div>
                   <FullBleedSectionTitle id="respaldo-operativo-title" title="Respaldo Operativo" />
                   <p class="mt-brand-md leading-relaxed">Nuestra alianza une décadas de conocimiento técnico en la zona primaria del Aeropuerto Internacional de Maiquetía (CCS) con una visión moderna de conectividad global. No improvisamos: ejecutamos operaciones críticas respaldadas por procesos auditados y relaciones consolidadas con las principales aerolíneas internacionales.</p>
-                  <h3 id="hitos-y-pilares" class="mt-brand-xl text-center font-brand-heading text-brand-section leading-tight font-semibold lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
+                  <h3 id="hitos-y-pilares" class="mt-brand-xl text-center font-brand-heading text-xl leading-tight font-semibold sm:text-brand-section lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
                     <span class="inline-flex max-w-full flex-col align-top">
                       Hitos y Pilares de Nuestra Trayectoria
                       <span data-full-bleed-title-rule aria-hidden="true" class="mt-[4px] block h-[2px] w-full bg-brand-gold"></span>
@@ -259,7 +259,7 @@ const divider = 'border-b-[3px] border-brand-gold';
                       return (
                         <li class="reading-split grid items-center gap-brand-md lg:grid-cols-2 lg:gap-brand-xl">
                           <div class:list={['min-w-0 space-y-brand-sm leading-relaxed', reverse && 'lg:col-start-2 lg:row-start-1 lg:text-right']}>
-                            <h4 class="font-brand-heading text-xl leading-tight font-bold">{title}</h4>
+                            <h4 class="trajectory-pillar-title font-brand-heading text-lg leading-tight font-bold sm:text-xl">{title}</h4>
                             <p>{prefix}{emphasis && <><strong>{emphasis}</strong>{' '}</>}{description}</p>
                           </div>
                           <ImagePlaceholder class={reverse ? 'aspect-video lg:col-start-1 lg:row-start-1' : 'aspect-video'} />
@@ -298,6 +298,14 @@ const divider = 'border-b-[3px] border-brand-gold';
 
     [data-reading-sections] {
       font-size: clamp(1rem, 0.5vw + 0.36rem, 1.5625rem);
+    }
+
+    #hitos-y-pilares {
+      font-size: 1.5em;
+    }
+
+    .trajectory-pillar-title {
+      font-size: 1.25em;
     }
 
     [data-landing-navbar-brand] {
