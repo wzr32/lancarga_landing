@@ -1,0 +1,27 @@
+---
+const icons = {
+  flight: 'M21 3 3 10l7 3 3 7 8-17ZM10 13l5-5',
+  handling: 'M3 4v14h17M3 20v-2m17 2v-2M7 7h12v8H7zM13 7v4',
+  cold: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 5l3 3 3-3M9 19l3-3 3 3',
+  customs: 'M6 3h8l4 4v14H6zM14 3v4h4M9 14l2 2 4-4',
+  growth: 'm4 17 6-6 4 4 6-8m-5 0h5v5',
+  logistics: 'M9 5h11m-11 7h11m-11 7h11M4 5h1m-1 7h1m-1 7h1',
+  safety: 'M12 3 5 6v5c0 4 3 8 7 10 4-2 7-6 7-10V6l-7-3Zm-3 9 2 2 4-4',
+  flag: 'M5 21V4m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0',
+};
+
+interface Props {
+  title: string;
+  icon: keyof typeof icons;
+}
+
+const { title, icon } = Astro.props;
+---
+
+<div class="flex items-start gap-brand-sm">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="block size-brand-md shrink-0 text-brand-navy">
+    <path d={icons[icon]} />
+  </svg>
+  <h3 class="min-w-0 font-brand-heading text-lg leading-tight font-semibold text-brand-navy">{title}</h3>
+</div>
+<span aria-hidden="true" class="block h-px w-brand-xl bg-brand-gold"></span>

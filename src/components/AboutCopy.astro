@@ -1,4 +1,6 @@
 ---
+import LandingListItemHeading from './LandingListItemHeading.astro';
+
 interface Props {
   part: 'intro' | 'mission' | 'vision' | 'values';
 }
@@ -21,11 +23,23 @@ const { part } = Astro.props;
     <p>Aspiramos a redefinir el mercado con la red de rutas cargueras más rentable, una capacidad operativa impecable y la mejor relación costo-eficiencia de la industria.</p>
   </>}
   {part === 'values' && (
-    <ul class="grid gap-x-brand-xl gap-y-brand-lg sm:grid-cols-2">
-      <li><strong>Resiliencia y Oportunidad:</strong> Ver en cada reto del entorno venezolano una oportunidad para innovar, adaptarnos con agilidad y fortalecer nuestra infraestructura y capacidad de transporte de mercancías.</li>
-      <li><strong>Competitividad Logística:</strong> Ofrecer tarifas justas, optimizadas y estratégicas que maximicen la rentabilidad y el rendimiento de nuestros clientes en el mercado de carga nacional e internacional.</li>
-      <li><strong>Seguridad Patrimonial y Operativa:</strong> Garantizar la integridad absoluta de cada envío y carga paletizada bajo los más estrictos estándares aeronáuticos y de custodia.</li>
-      <li><strong>Compromiso con el País:</strong> Apostar firmemente por el crecimiento económico de Venezuela, sirviendo como la arteria principal de transporte para el comercio, la industria y la exportación hacia el mundo.</li>
+    <ul role="list" class="grid grid-cols-1 gap-x-brand-xl gap-y-brand-xl lg:grid-cols-2">
+      <li class="space-y-brand-sm">
+        <LandingListItemHeading title="Resiliencia y Oportunidad:" icon="growth" />
+        <p>Ver en cada reto del entorno venezolano una oportunidad para innovar, adaptarnos con agilidad y fortalecer nuestra infraestructura y capacidad de transporte de mercancías.</p>
+      </li>
+      <li class="space-y-brand-sm">
+        <LandingListItemHeading title="Competitividad Logística:" icon="logistics" />
+        <p>Ofrecer tarifas justas, optimizadas y estratégicas que maximicen la rentabilidad y el rendimiento de nuestros clientes en el mercado de carga nacional e internacional.</p>
+      </li>
+      <li class="space-y-brand-sm">
+        <LandingListItemHeading title="Seguridad Patrimonial y Operativa:" icon="safety" />
+        <p>Garantizar la integridad absoluta de cada envío y carga paletizada bajo los más estrictos estándares aeronáuticos y de custodia.</p>
+      </li>
+      <li class="space-y-brand-sm">
+        <LandingListItemHeading title="Compromiso con el País:" icon="flag" />
+        <p>Apostar firmemente por el crecimiento económico de Venezuela, sirviendo como la arteria principal de transporte para el comercio, la industria y la exportación hacia el mundo.</p>
+      </li>
     </ul>
   )}
 </div>
