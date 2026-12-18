@@ -6,6 +6,10 @@ import aircraftLoadingImage from '../assets/landing/servicio-carga-en-aeronave.w
 import palletPreparationImage from '../assets/landing/servicio-preparacion-de-pales.webp';
 import cargoTransferImage from '../assets/landing/servicio-traslado-de-carga.webp';
 import visionImage from '../assets/landing/vision-conexion-aerea.webp';
+import institutionalStrengthImage from '../assets/landing/pilar-solidez-institucional.webp';
+import airlineAlliancesImage from '../assets/landing/pilar-alianzas-aerolineas.webp';
+import safetyStandardsImage from '../assets/landing/pilar-estandares-seguridad.webp';
+import globalConnectivityImage from '../assets/landing/pilar-conectividad-global.webp';
 import AboutCopy from '../components/AboutCopy.astro';
 import BrandFonts from '../components/BrandFonts.astro';
 import FullBleedHero from '../components/FullBleedHero.astro';
@@ -80,22 +84,34 @@ const trajectoryPillars = [
     title: 'Solidez Institucional:',
     emphasis: 'AGEQUIP S.A.',
     description: 'cuenta con una trayectoria consolidada como operador de infraestructura aeroportuaria y almacén fiscalizado, garantizando continuidad operativa y estricto cumplimiento normativo.',
+    image: { src: institutionalStrengthImage, alt: 'Un operario junto a contenedores de carga en la plataforma del aeropuerto.' },
   },
   {
     title: 'Alianzas con Aerolíneas de Primer Nivel:',
     description: 'Experiencia demostrada en el manejo en tierra, custodia y gestión de carga para aerolíneas comerciales, operadores cargueros y empresas globales de paquetería expresa (courier).',
+    image: { src: airlineAlliancesImage, alt: 'Vista aérea de un avión estacionado junto a vehículos de servicio en la plataforma.' },
   },
   {
     title: 'Estándares Internacionales de Seguridad:',
     description: 'Operaciones alineadas con normativas aeronáuticas locales e internacionales (RAV, protocolos AVSEC, estándares IATA/ISAGO y gestión de mercancías peligrosas).',
+    image: { src: safetyStandardsImage, alt: 'Dos personas recorren un pasillo entre estanterías de carga en un almacén.' },
   },
   {
     title: 'Evolución hacia la Conectividad Global:',
     prefix: 'La integración estratégica con ',
     emphasis: 'LANCARGA S.A.',
     description: 'expande nuestras capacidades hacia el agenciamiento internacional y la representación de ventas de carga (GSA), cerrando el círculo logístico para nuestros clientes.',
+    image: { src: globalConnectivityImage, alt: 'Un avión en vuelo, visto desde tierra junto al fuselaje de otra aeronave.' },
   },
 ];
+
+// Match the reading frame's padding and subtract the column gap on two-column layouts.
+const trajectoryImageSizes = [
+  '(min-width: 128rem) calc((clamp(80rem, 50vw + 16rem, 132rem) - 6rem - clamp(3rem, 4vw - 2.12rem, 7.5rem)) / 2)',
+  '(min-width: 64rem) calc((min(100vw, 80rem) - 9rem) / 2)',
+  '(min-width: 40rem) calc(100vw - 6rem)',
+  'calc(100vw - 3rem)',
+].join(', ');
 
 const readingFrame = 'landing-frame mx-auto w-full max-w-7xl px-brand-md sm:px-brand-xl';
 const sectionSpace = 'scroll-mt-brand-md py-brand-xl lg:py-[clamp(3rem,7vw,7rem)]';
@@ -254,7 +270,7 @@ const divider = 'border-b-[3px] border-brand-gold';
                     </span>
                   </h3>
                   <ul role="list" class="mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-md))] grid gap-y-brand-xl lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))] lg:gap-y-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
-                    {trajectoryPillars.map(({ title, prefix, emphasis, description }, index) => {
+                    {trajectoryPillars.map(({ title, prefix, emphasis, description, image }, index) => {
                       const reverse = index % 2 === 1;
                       return (
                         <li class="reading-split grid items-center gap-brand-md lg:grid-cols-2 lg:gap-brand-xl">
@@ -262,7 +278,15 @@ const divider = 'border-b-[3px] border-brand-gold';
                             <h4 class="trajectory-pillar-title font-brand-heading text-lg leading-tight font-bold sm:text-xl">{title}</h4>
                             <p>{prefix}{emphasis && <><strong>{emphasis}</strong>{' '}</>}{description}</p>
                           </div>
-                          <ImagePlaceholder class={reverse ? 'aspect-video lg:col-start-1 lg:row-start-1' : 'aspect-video'} />
+                          <Image
+                            {...image}
+                            format="webp"
+                            widths={[384, 576, 768, 1024, 1440, 1920]}
+                            sizes={trajectoryImageSizes}
+                            loading="lazy"
+                            decoding="async"
+                            class:list={['aspect-video min-h-44 min-w-0 w-full object-cover', reverse && 'lg:col-start-1 lg:row-start-1']}
+                          />
                         </li>
                       );
                     })}
