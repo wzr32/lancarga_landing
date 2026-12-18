@@ -21,8 +21,8 @@ import '../styles/design-system.css';
 
 const sections = [
   { id: 'quienes-somos', title: '¿Quiénes somos?' },
-  { id: 'trayectoria', title: 'Nuestra Trayectoria' },
-  { id: 'servicios', title: 'Nuestros Servicios' },
+  { id: 'trayectoria', title: 'Nuestra Trayectoria', mobileLabel: 'Trayectoria', heading: 'Trayectoria que Genera Confianza' },
+  { id: 'servicios', title: 'Nuestros Servicios', mobileLabel: 'Soluciones Logísticas', heading: 'Soluciones Logísticas de Extremo a Extremo' },
   { id: 'mision', title: 'Misión' },
   { id: 'vision', title: 'Visión' },
   { id: 'valores', title: 'Valores' },
@@ -161,9 +161,9 @@ const divider = 'border-b-[3px] border-brand-gold';
       </form>
       <nav aria-label="Secciones de la página" class="grid min-h-full place-items-center px-brand-md py-20">
         <ul class="w-full max-w-sm divide-y-2 divide-brand-white text-center">
-          {sections.map(({ id, title }) => (
+          {sections.map(({ id, title, mobileLabel }) => (
             <li>
-              <a href={'#' + id} class="flex min-h-11 items-center justify-center px-brand-xs py-brand-xs font-brand-heading text-[max(24px,1.5rem)] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-navy">{title}</a>
+              <a href={'#' + id} class="flex min-h-11 items-center justify-center px-brand-xs py-brand-xs font-brand-heading text-[max(24px,1.5rem)] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-navy">{mobileLabel ?? title}</a>
             </li>
           ))}
         </ul>
@@ -173,7 +173,7 @@ const divider = 'border-b-[3px] border-brand-gold';
       <FullBleedHero />
 
       <div data-reading-sections>
-        {sections.map(({ id, title }) => (
+        {sections.map(({ id, title, heading }) => (
           <div class={id === 'trayectoria' ? undefined : readingFrame}>
             <section
               id={id}
@@ -207,13 +207,13 @@ const divider = 'border-b-[3px] border-brand-gold';
                     <ImagePlaceholder class="size-full" />
                   </div>
                   <div class:list={[readingFrame, 'relative']}>
-                    <FullBleedSectionTitle id={id + '-title'} title="TRAYECTORIA QUE GENERA CONFIANZA" />
+                    <FullBleedSectionTitle id={id + '-title'} title={heading ?? title} />
                     <p class="mx-auto mt-brand-md max-w-[68ch] leading-relaxed">Respaldados por la sólida experiencia operativa de <strong>AGEQUIP S.A.</strong> en la gestión de almacenes aeroportuarios y manejo de carga en tierra, junto con la proyección internacional de <strong>LANCARGA S.A.</strong> como GSA y Agente de Carga, hemos construido un ecosistema logístico confiable para aerolíneas, exportadores e importadores. Nuestro historial se define por las cero tolerancias a fallas en seguridad, el cumplimiento estricto de tiempos en rampa y la capacidad de resolver operaciones complejas de alto valor.</p>
                   </div>
                 </div>
               ) : (
                 <>
-                  <FullBleedSectionTitle id={id + '-title'} title={id === 'servicios' ? 'Soluciones Logísticas de Extremo a Extremo' : title} />
+                  <FullBleedSectionTitle id={id + '-title'} title={heading ?? title} />
                   {id === 'valores' && <AboutCopy part="values" />}
                   {id === 'servicios' && (
                     <>
