@@ -16,11 +16,11 @@ import '../styles/design-system.css';
 
 const sections = [
   { id: 'quienes-somos', title: '¿Quiénes somos?' },
+  { id: 'trayectoria', title: 'Nuestra Trayectoria' },
   { id: 'servicios', title: 'Nuestros Servicios' },
   { id: 'mision', title: 'Misión' },
   { id: 'vision', title: 'Visión' },
   { id: 'valores', title: 'Valores' },
-  { id: 'trayectoria', title: 'Nuestra Trayectoria' },
   { id: 'contacto', title: 'Contacto' },
 ];
 
@@ -38,9 +38,58 @@ const serviceImages = [
 
 const photoCover = 'absolute inset-0 size-full object-cover';
 
-const placeholderParagraphs = [
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-  'Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+const services = [
+  {
+    title: 'Agenciamiento de Carga Internacional y GSA (LANCARGA S.A.)',
+    details: [
+      'Comercialización y gestión de espacios en vuelos regulares y cargueros.',
+      'Coordinación de vuelos charter dedicados (capacidades desde 5 hasta 120 toneladas).',
+      'Emisión y control documental de Guías Aéreas (AWB) bajo estándares internacionales.',
+    ],
+  },
+  {
+    title: 'Operaciones en Rampa y Manejo en Tierra (AGEQUIP S.A.)',
+    details: [
+      'Estiba, desestiba y armado/desarmado de unidades de carga aérea (ULD).',
+      'Traslado interno controlado entre rampa y almacén con escolta y protocolos AVSEC.',
+    ],
+  },
+  {
+    title: 'Almacenamiento In-Bond y Cadena de Frío',
+    details: [
+      'Custodia temporal en zona primaria aeroportuaria con vigilancia 24/7 y monitoreo en tiempo real.',
+      'Cámaras de refrigeración especializadas para preservación estricta de productos perecederos y farmacéuticos.',
+    ],
+  },
+  {
+    title: 'Gestión Aduanal y Tránsito Interno',
+    details: [
+      'Coordinación de trámites de importación, exportación y regímenes especiales ante la autoridad aduanera (SENIAT / SIDUNEA).',
+      'Despacho ágil y entrega final garantizada para minimizar tiempos de estadía en aeropuerto.',
+    ],
+  },
+];
+
+const trajectoryPillars = [
+  {
+    title: 'Solidez Institucional:',
+    emphasis: 'AGEQUIP S.A.',
+    description: 'cuenta con una trayectoria consolidada como operador de infraestructura aeroportuaria y almacén fiscalizado, garantizando continuidad operativa y estricto cumplimiento normativo.',
+  },
+  {
+    title: 'Alianzas con Aerolíneas de Primer Nivel:',
+    description: 'Experiencia demostrada en el manejo en tierra, custodia y gestión de carga para aerolíneas comerciales, operadores cargueros y empresas globales de paquetería expresa (courier).',
+  },
+  {
+    title: 'Estándares Internacionales de Seguridad:',
+    description: 'Operaciones alineadas con normativas aeronáuticas locales e internacionales (RAV, protocolos AVSEC, estándares IATA/ISAGO y gestión de mercancías peligrosas).',
+  },
+  {
+    title: 'Evolución hacia la Conectividad Global:',
+    prefix: 'La integración estratégica con ',
+    emphasis: 'LANCARGA S.A.',
+    description: 'expande nuestras capacidades hacia el agenciamiento internacional y la representación de ventas de carga (GSA), cerrando el círculo logístico para nuestros clientes.',
+  },
 ];
 
 const readingFrame = 'landing-frame mx-auto w-full max-w-7xl px-brand-md sm:px-brand-xl';
@@ -109,15 +158,14 @@ const divider = 'border-b-[3px] border-brand-gold';
               aria-labelledby={id + '-title'}
               tabindex="-1"
               class:list={[
-                sectionSpace,
-                id !== 'contacto' && divider,
-                id === 'servicios' && 'flex flex-col items-center text-center',
+                id === 'trayectoria' ? 'scroll-mt-brand-md pt-brand-xl lg:pt-[clamp(3rem,7vw,7rem)]' : sectionSpace,
+                id !== 'contacto' && id !== 'trayectoria' && divider,
+                id === 'servicios' && 'text-left',
                 id === 'contacto' && 'grid items-start gap-brand-md md:grid-cols-2 md:gap-brand-xl',
-                id === 'trayectoria' && 'relative isolate grid min-h-96 w-full place-items-center overflow-hidden bg-brand-navy text-center text-brand-white',
               ]}
             >
               {id === 'quienes-somos' || id === 'mision' || id === 'vision' ? (
-                <div class="reading-split grid items-center gap-brand-lg lg:grid-cols-2 lg:gap-brand-xl">
+                <div class:list={['reading-split grid items-center gap-brand-lg', id === 'quienes-somos' ? 'xl:grid-cols-2' : 'lg:grid-cols-2', 'lg:gap-brand-xl']}>
                   <div class:list={['min-w-0', id === 'vision' && 'flex flex-col items-end text-right lg:col-start-2 lg:row-start-1']}>
                     <FullBleedSectionTitle id={id + '-title'} title={title} />
                     <AboutCopy part={id === 'quienes-somos' ? 'intro' : id === 'mision' ? 'mission' : 'vision'} />
@@ -132,29 +180,32 @@ const divider = 'border-b-[3px] border-brand-gold';
                   </div>
                 </div>
               ) : id === 'trayectoria' ? (
-                <>
-                  <div data-trajectory-background aria-hidden="true" class="pointer-events-none absolute inset-0 -z-20 scale-105 blur-md">
-                    <ImagePlaceholder class="h-full" />
+                <div class="relative w-full bg-brand-navy py-brand-xl text-center text-brand-white sm:py-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))] lg:py-[calc(var(--spacing-brand-xl)*2)]">
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-25">
+                    <ImagePlaceholder class="size-full" />
                   </div>
-                  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-brand-navy/80"></div>
-                  <div class={readingFrame}>
-                    <FullBleedSectionTitle id={id + '-title'} title={title} />
-                    <div class="mx-auto mt-brand-md max-w-[68ch] space-y-brand-sm leading-relaxed">
-                      <div class="text-brand-label font-semibold">Texto provisional</div>
-                      {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
-                    </div>
+                  <div class:list={[readingFrame, 'relative']}>
+                    <FullBleedSectionTitle id={id + '-title'} title="TRAYECTORIA QUE GENERA CONFIANZA" />
+                    <p class="mx-auto mt-brand-md max-w-[68ch] leading-relaxed">Respaldados por la sólida experiencia operativa de <strong>AGEQUIP S.A.</strong> en la gestión de almacenes aeroportuarios y manejo de carga en tierra, junto con la proyección internacional de <strong>LANCARGA S.A.</strong> como GSA y Agente de Carga, hemos construido un ecosistema logístico confiable para aerolíneas, exportadores e importadores. Nuestro historial se define por las cero tolerancias a fallas en seguridad, el cumplimiento estricto de tiempos en rampa y la capacidad de resolver operaciones complejas de alto valor.</p>
                   </div>
-                </>
+                </div>
               ) : (
                 <>
-                  <FullBleedSectionTitle id={id + '-title'} title={title} />
+                  <FullBleedSectionTitle id={id + '-title'} title={id === 'servicios' ? 'Soluciones Logísticas de Extremo a Extremo' : title} />
                   {id === 'valores' && <AboutCopy part="values" />}
                   {id === 'servicios' && (
                     <>
-                      <div class="mt-brand-md max-w-[68ch] space-y-brand-sm leading-relaxed">
-                        <div class="text-brand-label font-semibold">Texto provisional</div>
-                        {placeholderParagraphs.map((paragraph) => <p lang="la">{paragraph}</p>)}
-                      </div>
+                      <p class="mt-brand-md leading-relaxed">Integramos la gestión comercial aérea de LANCARGA S.A. con la capacidad operativa en tierra de AGEQUIP S.A. para ofrecer un servicio continuo, seguro y auditable.</p>
+                      <ul role="list" class="mt-brand-lg grid gap-x-brand-xl gap-y-brand-lg leading-relaxed sm:grid-cols-2">
+                        {services.map(({ title, details }) => (
+                          <li class="space-y-brand-xs">
+                            <h3 class="font-brand-heading font-semibold">{title}</h3>
+                            <ul class="list-disc space-y-brand-xs ps-brand-md">
+                              {details.map((detail) => <li>{detail}</li>)}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
                       <div data-service-bento class="mt-brand-lg grid w-full gap-brand-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:grid-rows-2">
                         {serviceImages.map(({ src, alt }, index) => (
                           <div class:list={['relative min-h-44 min-w-0 overflow-hidden', index === 0 && 'sm:row-span-2']}>
@@ -178,6 +229,34 @@ const divider = 'border-b-[3px] border-brand-gold';
                 </>
               )}
             </section>
+            {id === 'trayectoria' && (
+              <section aria-labelledby="respaldo-operativo-title" class:list={[sectionSpace, divider, 'bg-brand-white']}>
+                <div class={readingFrame}>
+                  <FullBleedSectionTitle id="respaldo-operativo-title" title="Respaldo Operativo" />
+                  <p class="mt-brand-md leading-relaxed">Nuestra alianza une décadas de conocimiento técnico en la zona primaria del Aeropuerto Internacional de Maiquetía (CCS) con una visión moderna de conectividad global. No improvisamos: ejecutamos operaciones críticas respaldadas por procesos auditados y relaciones consolidadas con las principales aerolíneas internacionales.</p>
+                  <h3 id="hitos-y-pilares" class="mt-brand-xl text-center font-brand-heading text-brand-section leading-tight font-semibold lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
+                    <span class="inline-flex max-w-full flex-col align-top">
+                      Hitos y Pilares de Nuestra Trayectoria
+                      <span data-full-bleed-title-rule aria-hidden="true" class="mt-[4px] block h-[2px] w-full bg-brand-gold"></span>
+                    </span>
+                  </h3>
+                  <ul role="list" class="mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-md))] grid gap-y-brand-xl lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))] lg:gap-y-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
+                    {trajectoryPillars.map(({ title, prefix, emphasis, description }, index) => {
+                      const reverse = index % 2 === 1;
+                      return (
+                        <li class="reading-split grid items-center gap-brand-md lg:grid-cols-2 lg:gap-brand-xl">
+                          <div class:list={['min-w-0 space-y-brand-sm leading-relaxed', reverse && 'lg:col-start-2 lg:row-start-1 lg:text-right']}>
+                            <h4 class="font-brand-heading text-xl leading-tight font-bold">{title}</h4>
+                            <p>{prefix}{emphasis && <><strong>{emphasis}</strong>{' '}</>}{description}</p>
+                          </div>
+                          <ImagePlaceholder class={reverse ? 'aspect-video lg:col-start-1 lg:row-start-1' : 'aspect-video'} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </section>
+            )}
           </div>
         ))}
       </div>
@@ -191,6 +270,10 @@ const divider = 'border-b-[3px] border-brand-gold';
 </html>
 
 <style>
+  #quienes-somos :global([data-brochure-copy='intro']) {
+    max-width: none;
+  }
+
   @media (min-width: 128rem) {
     body {
       --landing-wide-frame: clamp(80rem, 50vw + 16rem, 132rem);
@@ -222,6 +305,10 @@ const divider = 'border-b-[3px] border-brand-gold';
 
     [data-reading-sections] > div > section {
       padding-block: clamp(7rem, 3.125vw + 3rem, 11rem);
+    }
+
+    #trayectoria {
+      padding-block-end: 0;
     }
 
     .reading-split {
