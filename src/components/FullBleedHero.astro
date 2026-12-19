@@ -1,15 +1,24 @@
 ---
 import { getImage } from 'astro:assets';
-import LandingBrand from './LandingBrand.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
 import landscapeMaster from '../assets/landing/hero-cargo-trial-landscape.webp';
 import portraitMaster from '../assets/landing/hero-cargo-trial-portrait.webp';
 
-const [landscape, portrait] = await Promise.all([
+const [landscape, splitCrop, portrait] = await Promise.all([
   getImage({
     src: landscapeMaster,
     format: 'webp',
-    width: 1440,
-    widths: [768, 1024, 1440, 1920, 2560, landscapeMaster.width],
+    width: 1024,
+    widths: [400, 560, 800, 1024, 1440, 1920],
+  }),
+  getImage({
+    src: landscapeMaster,
+    format: 'webp',
+    width: 1024,
+    height: 1024,
+    fit: 'cover',
+    position: 'right',
+    widths: [560, 800, 1024, 1440, landscapeMaster.height],
   }),
   getImage({
     src: portraitMaster,
@@ -24,11 +33,21 @@ const [landscape, portrait] = await Promise.all([
   data-full-bleed-hero
   id="portada"
   aria-labelledby="portada-title"
-  class="relative isolate flex min-h-[max(0px,calc(100dvh-var(--landing-navbar-height,61px)))] w-full items-end overflow-hidden bg-brand-navy text-brand-white"
+  class="relative isolate grid min-h-[max(0px,calc(100dvh-var(--landing-navbar-height,61px)))] w-full bg-brand-navy text-brand-white lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)]"
 >
-  <picture class="pointer-events-none absolute inset-0 -z-20">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-25">
+    <ImagePlaceholder class="size-full" />
+  </div>
+
+  <div class="hero-copy self-end px-brand-md py-[clamp(1rem,5dvh,3rem)] sm:px-brand-xl lg:self-center lg:py-brand-xl lg:pr-brand-lg">
+    <h1 id="portada-title" class="max-w-[16ch] text-balance font-brand-heading text-[clamp(2.5rem,4.4vw,5rem)] leading-none font-semibold tracking-[-0.04em] max-lg:text-shadow-lg max-lg:text-shadow-brand-navy">Transporte y logística de carga aérea</h1>
+    <p class="mt-brand-md max-w-[55ch] leading-relaxed max-lg:text-shadow-lg max-lg:text-shadow-brand-navy sm:text-lg">Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia.</p>
+  </div>
+
+  <picture class="relative block max-lg:pointer-events-none max-lg:absolute max-lg:inset-0 max-lg:-z-10">
+    <source media="(min-width: 64rem)" type="image/webp" srcset={splitCrop.srcSet.attribute} sizes="52vw" />
     <source
-      media="(max-width: 1023px) and (orientation: portrait)"
+      media="(width < 64rem) and (orientation: portrait)"
       type="image/webp"
       srcset={portrait.srcSet.attribute}
       sizes="100vw"
@@ -43,29 +62,23 @@ const [landscape, portrait] = await Promise.all([
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="size-full object-cover"
+      class="absolute inset-0 size-full object-cover lg:object-[15%_57%]"
     />
   </picture>
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-brand-navy/95 via-brand-navy/60 to-brand-navy/15"></div>
-
-  <div class="hero-frame mx-auto w-full max-w-7xl px-brand-md pt-[clamp(4rem,14svh,12rem)] pb-brand-xl sm:px-brand-xl sm:pb-[clamp(4rem,14svh,10rem)]">
-    <div class="mb-brand-sm flex w-fit font-brand-heading text-base font-bold tracking-widest">
-      <LandingBrand mark="white" loading="eager" />
-    </div>
-    <h1 id="portada-title" class="max-w-[12ch] text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em] text-shadow-lg text-shadow-black lg:max-w-2/3">Transporte y logística de carga aérea</h1>
-    <p class="mt-brand-md max-w-[55ch] leading-relaxed text-shadow-lg text-shadow-black sm:text-lg">Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia.</p>
-  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-brand-navy/95 via-brand-navy/65 to-brand-navy/15 lg:hidden"></div>
 </section>
 
 <style>
-  @media (min-width: 128rem) {
-    .hero-frame {
-      max-width: var(--landing-wide-frame, 80rem);
+  @media (min-width: 64rem) {
+    .hero-copy {
+      /* Start at the same inset as the centered reading frame. */
+      padding-inline-start: max(var(--spacing-brand-xl), calc((100vw - var(--landing-wide-frame, 80rem)) / 2 + var(--spacing-brand-xl)));
     }
+  }
 
+  @media (min-width: 128rem) {
     h1 {
-      max-inline-size: 15ch;
-      font-size: clamp(5rem, 3.9vw, 9.375rem);
+      font-size: clamp(5rem, 3.6vw, 6rem);
     }
 
     p {
