@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
+import LandingBrand from './LandingBrand.astro';
 import landscapeMaster from '../assets/landing/hero-cargo-trial-landscape.webp';
 import portraitMaster from '../assets/landing/hero-cargo-trial-portrait.webp';
 
@@ -48,6 +49,9 @@ const [landscape, portrait] = await Promise.all([
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-brand-navy/95 via-brand-navy/60 to-brand-navy/15"></div>
 
   <div class="hero-frame mx-auto w-full max-w-7xl px-brand-md pt-[clamp(4rem,14svh,12rem)] pb-brand-xl sm:px-brand-xl sm:pb-[clamp(4rem,14svh,10rem)]">
+    <div class="mb-brand-sm flex w-fit font-brand-heading text-base font-bold tracking-widest">
+      <LandingBrand mark="white" loading="eager" />
+    </div>
     <h1 id="portada-title" class="max-w-[12ch] text-balance font-brand-heading text-brand-display leading-none font-semibold tracking-[-0.04em] text-shadow-lg text-shadow-black lg:max-w-2/3">Transporte y logística de carga aérea</h1>
     <p class="mt-brand-md max-w-[55ch] leading-relaxed text-shadow-lg text-shadow-black sm:text-lg">Coordinamos tus envíos nacionales e internacionales con foco en la seguridad y la eficiencia.</p>
   </div>
