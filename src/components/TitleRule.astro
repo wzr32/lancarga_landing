@@ -1,0 +1,16 @@
+---
+interface Props {
+  align?: 'left' | 'right' | 'center';
+}
+
+const { align = 'left' } = Astro.props;
+---
+
+<span data-title-rule-reveal data-title-rule-align={align} class="inline-flex max-w-full flex-col align-top">
+  <slot />
+  <span data-full-bleed-title-rule aria-hidden="true" class="mt-[4px] block h-[2px] w-full bg-brand-gold"></span>
+</span>
+
+<script>
+  import '../scripts/title-rule-reveal';
+</script>

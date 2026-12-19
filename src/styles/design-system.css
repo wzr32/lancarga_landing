@@ -18,3 +18,30 @@
   --spacing-brand-lg: 2rem;
   --spacing-brand-xl: 3rem;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-title-rule-align] > [data-full-bleed-title-rule] {
+    transform-origin: left;
+  }
+
+  [data-title-rule-align='right'] > [data-full-bleed-title-rule] {
+    transform-origin: right;
+  }
+
+  [data-title-rule-align='center'] > [data-full-bleed-title-rule] {
+    transform-origin: center;
+  }
+
+  [data-title-rule-reveal='pending'] > [data-full-bleed-title-rule] {
+    transform: scaleX(0);
+  }
+
+  [data-title-rule-reveal='playing'] > [data-full-bleed-title-rule] {
+    animation: title-rule-reveal 850ms ease-out both;
+  }
+
+  @keyframes title-rule-reveal {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}

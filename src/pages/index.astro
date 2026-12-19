@@ -17,6 +17,7 @@ import FullBleedSectionTitle from '../components/FullBleedSectionTitle.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import LandingBrand from '../components/LandingBrand.astro';
 import LandingListItemHeading from '../components/LandingListItemHeading.astro';
+import TitleRule from '../components/TitleRule.astro';
 import '../styles/design-system.css';
 
 const sections = [
@@ -189,7 +190,7 @@ const divider = 'border-b-[3px] border-brand-gold';
               {id === 'quienes-somos' || id === 'mision' || id === 'vision' ? (
                 <div class:list={['reading-split grid items-center gap-brand-lg', id === 'quienes-somos' ? 'xl:grid-cols-2' : 'lg:grid-cols-2', 'lg:gap-brand-xl']}>
                   <div class:list={['min-w-0', id === 'vision' && 'flex flex-col items-end text-right lg:col-start-2 lg:row-start-1']}>
-                    <FullBleedSectionTitle id={id + '-title'} title={title} />
+                    <FullBleedSectionTitle id={id + '-title'} title={title} align={id === 'vision' ? 'right' : undefined} />
                     <AboutCopy part={id === 'quienes-somos' ? 'intro' : id === 'mision' ? 'mission' : 'vision'} />
                   </div>
                   <div
@@ -207,7 +208,7 @@ const divider = 'border-b-[3px] border-brand-gold';
                     <ImagePlaceholder class="size-full" />
                   </div>
                   <div class:list={[readingFrame, 'relative']}>
-                    <FullBleedSectionTitle id={id + '-title'} title={heading ?? title} />
+                    <FullBleedSectionTitle id={id + '-title'} title={heading ?? title} align="center" />
                     <p class="mx-auto mt-brand-md max-w-[68ch] leading-relaxed">Respaldados por la sólida experiencia operativa de <strong>AGEQUIP S.A.</strong> en la gestión de almacenes aeroportuarios y manejo de carga en tierra, junto con la proyección internacional de <strong>LANCARGA S.A.</strong> como GSA y Agente de Carga, hemos construido un ecosistema logístico confiable para aerolíneas, exportadores e importadores. Nuestro historial se define por las cero tolerancias a fallas en seguridad, el cumplimiento estricto de tiempos en rampa y la capacidad de resolver operaciones complejas de alto valor.</p>
                   </div>
                 </div>
@@ -265,10 +266,7 @@ const divider = 'border-b-[3px] border-brand-gold';
                   <FullBleedSectionTitle id="respaldo-operativo-title" title="Respaldo Operativo" />
                   <p class="mt-brand-md leading-relaxed">Nuestra alianza une décadas de conocimiento técnico en la zona primaria del Aeropuerto Internacional de Maiquetía (CCS) con una visión moderna de conectividad global. No improvisamos: ejecutamos operaciones críticas respaldadas por procesos auditados y relaciones consolidadas con las principales aerolíneas internacionales.</p>
                   <h3 id="hitos-y-pilares" class="mt-brand-xl text-center font-brand-heading text-xl leading-tight font-semibold sm:text-brand-section lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
-                    <span class="inline-flex max-w-full flex-col align-top">
-                      Hitos y Pilares de Nuestra Trayectoria
-                      <span data-full-bleed-title-rule aria-hidden="true" class="mt-[4px] block h-[2px] w-full bg-brand-gold"></span>
-                    </span>
+                    <TitleRule align="center">Hitos y Pilares de Nuestra Trayectoria</TitleRule>
                   </h3>
                   <ul role="list" class="mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-md))] grid gap-y-brand-xl lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))] lg:gap-y-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
                     {trajectoryPillars.map(({ title, prefix, emphasis, description, image }, index) => {
@@ -299,7 +297,8 @@ const divider = 'border-b-[3px] border-brand-gold';
         ))}
       </div>
     </main>
-    <footer class="bg-brand-navy text-brand-white">
+    <footer class="relative bg-brand-navy text-brand-white">
+      <span data-title-rule-bottom aria-hidden="true" class="pointer-events-none absolute start-0 size-px"></span>
       <div class="landing-frame mx-auto max-w-7xl px-brand-md py-brand-lg font-brand-heading font-bold tracking-widest sm:px-brand-xl">
         <LandingBrand mark="white" />
       </div>
