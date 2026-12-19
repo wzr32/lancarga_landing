@@ -17,7 +17,6 @@ import FullBleedSectionTitle from '../components/FullBleedSectionTitle.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import LandingBrand from '../components/LandingBrand.astro';
 import LandingListItemHeading from '../components/LandingListItemHeading.astro';
-import TitleRule from '../components/TitleRule.astro';
 import '../styles/design-system.css';
 
 const sections = [
@@ -260,21 +259,24 @@ const divider = 'border-b-[3px] border-brand-gold';
               )}
             </section>
             {id === 'trayectoria' && (
-              <section aria-labelledby="respaldo-operativo-title" class:list={[readingFrame, sectionSpace, 'relative bg-brand-white']}>
-                <div aria-hidden="true" class="pointer-events-none absolute inset-x-brand-md inset-y-0 border-y-[3px] border-brand-gold sm:inset-x-brand-xl"></div>
-                <div>
+              <>
+                <section aria-labelledby="respaldo-operativo-title" class:list={[readingFrame, sectionSpace, 'relative bg-brand-white']}>
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-x-brand-md inset-y-0 border-y-[3px] border-brand-gold sm:inset-x-brand-xl"></div>
                   <FullBleedSectionTitle id="respaldo-operativo-title" title="Respaldo Operativo" />
                   <p class="mt-brand-md leading-relaxed">Nuestra alianza une décadas de conocimiento técnico en la zona primaria del Aeropuerto Internacional de Maiquetía (CCS) con una visión moderna de conectividad global. No improvisamos: ejecutamos operaciones críticas respaldadas por procesos auditados y relaciones consolidadas con las principales aerolíneas internacionales.</p>
-                  <h3 id="hitos-y-pilares" class="mt-brand-xl text-center font-brand-heading text-xl leading-tight font-semibold sm:text-brand-section lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
-                    <TitleRule align="center">Hitos y Pilares de Nuestra Trayectoria</TitleRule>
-                  </h3>
+                </section>
+                <section id="hitos-y-pilares" aria-labelledby="hitos-y-pilares-title" class:list={[readingFrame, sectionSpace, 'relative bg-brand-white']}>
+                  <div aria-hidden="true" class:list={['pointer-events-none absolute inset-x-brand-md bottom-0 sm:inset-x-brand-xl', divider]}></div>
+                  <div class="text-right">
+                    <FullBleedSectionTitle id="hitos-y-pilares-title" title="Hitos y Pilares de Nuestra Trayectoria" align="right" />
+                  </div>
                   <ul role="list" class="mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-md))] grid gap-y-brand-xl lg:mt-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))] lg:gap-y-[calc(var(--spacing-brand-xl)+var(--spacing-brand-lg))]">
                     {trajectoryPillars.map(({ title, prefix, emphasis, description, image }, index) => {
                       const reverse = index % 2 === 1;
                       return (
                         <li class="reading-split grid items-center gap-brand-md lg:grid-cols-2 lg:gap-brand-xl">
                           <div class:list={['min-w-0 space-y-brand-sm leading-relaxed', reverse && 'lg:col-start-2 lg:row-start-1 lg:text-right']}>
-                            <h4 class="trajectory-pillar-title font-brand-heading text-lg leading-tight font-bold sm:text-xl">{title}</h4>
+                            <h3 class="trajectory-pillar-title font-brand-heading text-lg leading-tight font-bold sm:text-xl">{title}</h3>
                             <p>{prefix}{emphasis && <><strong>{emphasis}</strong>{' '}</>}{description}</p>
                           </div>
                           <Image
@@ -290,8 +292,8 @@ const divider = 'border-b-[3px] border-brand-gold';
                       );
                     })}
                   </ul>
-                </div>
-              </section>
+                </section>
+              </>
             )}
           </div>
         ))}
@@ -322,10 +324,6 @@ const divider = 'border-b-[3px] border-brand-gold';
 
     [data-reading-sections] {
       font-size: clamp(1rem, 0.5vw + 0.36rem, 1.5625rem);
-    }
-
-    #hitos-y-pilares {
-      font-size: 1.5em;
     }
 
     .trajectory-pillar-title {
