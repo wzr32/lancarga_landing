@@ -17,16 +17,17 @@ import FullBleedSectionTitle from '../components/FullBleedSectionTitle.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import LandingBrand from '../components/LandingBrand.astro';
 import LandingListItemHeading from '../components/LandingListItemHeading.astro';
+import MobileMenuIcon from '../components/MobileMenuIcon.astro';
 import '../styles/design-system.css';
 
 const sections = [
-  { id: 'quienes-somos', title: '¿Quiénes somos?' },
-  { id: 'trayectoria', title: 'Nuestra Trayectoria', mobileLabel: 'Trayectoria', heading: 'Trayectoria que Genera Confianza' },
-  { id: 'servicios', title: 'Nuestros Servicios', mobileLabel: 'Soluciones Logísticas', heading: 'Soluciones Logísticas de Extremo a Extremo' },
-  { id: 'mision', title: 'Misión' },
-  { id: 'vision', title: 'Visión' },
-  { id: 'valores', title: 'Valores' },
-  { id: 'contacto', title: 'Contacto' },
+  { id: 'quienes-somos' as const, title: '¿Quiénes somos?' },
+  { id: 'trayectoria' as const, title: 'Nuestra Trayectoria', mobileLabel: 'Trayectoria', heading: 'Trayectoria que Genera Confianza' },
+  { id: 'servicios' as const, title: 'Nuestros Servicios', mobileLabel: 'Soluciones Logísticas', heading: 'Soluciones Logísticas de Extremo a Extremo' },
+  { id: 'mision' as const, title: 'Misión' },
+  { id: 'vision' as const, title: 'Visión' },
+  { id: 'valores' as const, title: 'Valores' },
+  { id: 'contacto' as const, title: 'Contacto' },
 ];
 
 const sectionImages = {
@@ -116,6 +117,8 @@ const trajectoryImageSizes = [
 const readingFrame = 'landing-frame mx-auto w-full max-w-7xl px-brand-md sm:px-brand-xl';
 const sectionSpace = 'scroll-mt-brand-md py-brand-xl lg:py-[clamp(3rem,7vw,7rem)]';
 const divider = 'border-b-[3px] border-brand-gold';
+const mobileMenuRowStagger = 100;
+const mobileMenuExitRowStagger = 20;
 ---
 
 <!doctype html>
@@ -151,19 +154,31 @@ const divider = 'border-b-[3px] border-brand-gold';
         </button>
       </div>
     </header>
-    <dialog id="mobile-navigation" aria-label="Navegación móvil" class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-brand-gold p-0 text-brand-white">
-      <form method="dialog">
-        <button type="submit" aria-label="Cerrar navegación" autofocus class="absolute end-brand-md top-brand-md inline-flex size-11 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy">
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-5">
-            <path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" />
-          </svg>
-        </button>
-      </form>
-      <nav aria-label="Secciones de la página" class="grid min-h-full place-items-center px-brand-md py-20">
-        <ul class="w-full max-w-sm divide-y-2 divide-brand-white text-center">
-          {sections.map(({ id, title, mobileLabel }) => (
-            <li>
-              <a href={'#' + id} class="flex min-h-11 items-center justify-center px-brand-xs py-brand-xs font-brand-heading text-[max(24px,1.5rem)] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-navy">{mobileLabel ?? title}</a>
+    <dialog id="mobile-navigation" aria-label="Navegación móvil" class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto overscroll-contain border-0 bg-brand-gold p-0 text-brand-white open:flex">
+      <header class="flex shrink-0 items-center justify-between gap-brand-sm px-brand-md pt-brand-md">
+        <div class="font-brand-heading text-lg font-bold tracking-widest select-none">
+          <LandingBrand loading="eager" mark="white" />
+        </div>
+        <form method="dialog" class="shrink-0">
+          <button type="submit" aria-label="Cerrar navegación" autofocus class="inline-flex size-11 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy">
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-5">
+              <path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+        </form>
+      </header>
+      <nav aria-label="Secciones de la página" class="grid flex-1 place-items-center px-brand-md py-brand-lg">
+        <ul class="w-full max-w-sm">
+          {sections.map(({ id, title, mobileLabel }, index) => (
+            <li style={{
+              '--mobile-menu-row-delay': `${index * mobileMenuRowStagger}ms`,
+              '--mobile-menu-exit-row-delay': `${index * mobileMenuExitRowStagger}ms`,
+            }}>
+              <a href={'#' + id} class="grid min-h-11 grid-cols-[1.5rem_minmax(0,15.5rem)] items-center justify-center gap-brand-xs px-brand-xs py-brand-xs font-brand-heading text-[max(24px,1.5rem)] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-navy">
+                <MobileMenuIcon section={id} />
+                <span class="mobile-menu-label">{mobileLabel ?? title}</span>
+              </a>
+              {index < sections.length - 1 && <span aria-hidden="true" class="mobile-menu-divider block border-b border-brand-white"></span>}
             </li>
           ))}
         </ul>
@@ -309,6 +324,72 @@ const divider = 'border-b-[3px] border-brand-gold';
 </html>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    #mobile-navigation[open] {
+      animation: mobile-menu-enter 300ms ease-out;
+    }
+
+    #mobile-navigation[open] .mobile-menu-label,
+    #mobile-navigation[open] nav a > :global(svg) {
+      animation: mobile-menu-label-enter 300ms ease-out var(--mobile-menu-row-delay) backwards;
+    }
+
+    #mobile-navigation[open] .mobile-menu-divider {
+      animation: mobile-menu-divider-enter 400ms ease-out var(--mobile-menu-row-delay) backwards;
+      transform-origin: center;
+    }
+
+    /* Reveal the focused label and icon without cancelling their place in the entrance stagger. */
+    #mobile-navigation[open]:not([data-closing]) a:focus .mobile-menu-label,
+    #mobile-navigation[open]:not([data-closing]) nav a:focus > :global(svg) {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    #mobile-navigation[open][data-closing] {
+      animation: mobile-menu-exit 200ms ease-in 150ms both;
+    }
+
+    #mobile-navigation[open][data-closing] .mobile-menu-label,
+    #mobile-navigation[open][data-closing] nav a > :global(svg) {
+      animation: mobile-menu-label-exit 120ms ease-in var(--mobile-menu-exit-row-delay) both;
+    }
+
+    #mobile-navigation[open][data-closing] .mobile-menu-divider {
+      animation: mobile-menu-divider-exit 140ms ease-in var(--mobile-menu-exit-row-delay) both;
+    }
+
+    @keyframes mobile-menu-enter {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes mobile-menu-label-enter {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes mobile-menu-divider-enter {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes mobile-menu-exit {
+      from { transform: translateY(0); }
+      to { transform: translateY(100%); }
+    }
+
+    @keyframes mobile-menu-label-exit {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(10px); }
+    }
+
+    @keyframes mobile-menu-divider-exit {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+  }
+
   #quienes-somos :global([data-brochure-copy='intro']) {
     max-width: none;
   }
@@ -386,15 +467,90 @@ const divider = 'border-b-[3px] border-brand-gold';
   const mobileMenu = document.querySelector<HTMLDialogElement>('#mobile-navigation');
   const openMobileMenu = document.querySelector<HTMLButtonElement>('[data-mobile-menu-open]');
 
-  openMobileMenu?.addEventListener('click', () => mobileMenu?.showModal());
+  if (mobileMenu && openMobileMenu) {
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    let finishClosing: (() => void) | undefined;
 
-  mobileMenu?.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
-      mobileMenu.close();
-    }
-  });
+    const closeMobileMenu = (fragment?: string) => {
+      if (!mobileMenu.open || finishClosing) return;
 
-  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
-    if (event.matches && mobileMenu?.open) mobileMenu.close();
-  });
+      let fallback: number | undefined;
+      const finish = () => {
+        if (finishClosing !== finish) return;
+        finishClosing = undefined;
+        window.clearTimeout(fallback);
+        mobileMenu.close();
+        mobileMenu.removeAttribute('data-closing');
+
+        if (fragment) {
+          // Let native fragment navigation run only after the modal releases the page.
+          window.location.assign(fragment);
+          document.getElementById(fragment.slice(1))?.focus({ preventScroll: true });
+        }
+      };
+
+      finishClosing = finish;
+      mobileMenu.setAttribute('data-closing', '');
+      // Keep the dialog modal during the exit, including in browsers without CSS overlay.
+      const exit = mobileMenu.getAnimations?.().find(
+        (animation) => 'animationName' in animation && animation.animationName === 'mobile-menu-exit',
+      );
+      const endTime = exit?.effect?.getComputedTiming().endTime;
+      if (!exit || endTime === undefined || !Number.isFinite(endTime)) {
+        finish();
+        return;
+      }
+
+      // Prefer animation completion; cap the wait if playback stalls.
+      fallback = window.setTimeout(finish, endTime + 200);
+      void exit.finished.then(finish, finish);
+    };
+
+    openMobileMenu.addEventListener('click', () => {
+      if (desktop.matches || mobileMenu.open) return;
+      finishClosing?.();
+      mobileMenu.showModal();
+    });
+
+    // A native Escape cancel can be non-cancelable without prior user activation.
+    mobileMenu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.isComposing) return;
+      event.preventDefault();
+      closeMobileMenu();
+    });
+
+    mobileMenu.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeMobileMenu();
+    });
+
+    mobileMenu.addEventListener('submit', (event) => {
+      event.preventDefault();
+      closeMobileMenu();
+    });
+
+    mobileMenu.addEventListener('click', (event) => {
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || event.defaultPrevented) return;
+
+      if (finishClosing) {
+        event.preventDefault();
+      } else if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        closeMobileMenu();
+      } else {
+        event.preventDefault();
+        closeMobileMenu(link.hash);
+      }
+    });
+
+    mobileMenu.addEventListener('close', () => {
+      if (!mobileMenu.open) finishClosing?.();
+    });
+
+    desktop.addEventListener('change', (event) => {
+      if (!event.matches) return;
+      if (finishClosing) finishClosing();
+      else mobileMenu.close();
+    });
+  }
 </script>
